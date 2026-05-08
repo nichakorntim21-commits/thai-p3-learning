@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการสอนวิชาภาษาไทย ป.3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Mali', cursive; 
+            /* พื้นหลังสไตล์หน้าจอ Desktop พาสเทล */
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ลายตารางบางๆ บน Desktop */
+        .desktop-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.2) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        /* แถบ Menu Bar ด้านบน */
+        .menu-bar {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* สไตล์หน้าต่าง (Window) */
+        .os-window {
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), 
+                        inset 0 1px 0 rgba(255,255,255,0.8);
+            overflow: hidden;
+            margin-bottom: 30px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .os-titlebar {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(240,240,240,0.8));
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .os-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .os-btn {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .os-btn-close { background-color: #ff5f56; }
+        .os-btn-min { background-color: #ffbd2e; }
+        .os-btn-max { background-color: #27c93f; }
+
+        /* ไอคอนไฟล์บน Desktop */
+        .desktop-file {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .desktop-file:hover {
+            background-color: rgba(255,255,255,0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+        }
+
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #333;
+            background-color: rgba(255,255,255,0.7);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            max-width: 120px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Search Widget สไตล์ Spotlight */
+        .spotlight-search {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1),
+                        0 5px 15px rgba(0,0,0,0.05),
+                        inset 0 1px 0 rgba(255,255,255,1);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .search-input:focus {
+            outline: none;
+        }
+
+        /* สไตล์ Scrollbar ใน Window */
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+        
+    </style>
+</head>
+<body class="min-h-screen pt-12 pb-20 relative text-gray-800">
+
+    <!-- ลายตาราง Desktop -->
+    <div class="desktop-bg"></div>
+
+    <!-- แถบ Menu Bar ด้านบนสุด -->
+    <nav class="menu-bar fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 py-1.5 text-sm font-bold text-gray-700">
+        <div class="flex items-center gap-4">
+            <span class="text-lg cursor-pointer hover:scale-110 transition-transform">🍏</span>
+            <span class="hidden sm:inline">OS ภาษาไทย ป.3</span>
+            <span class="hidden md:inline px-1 text-gray-400">|</span>
+            <span class="text-[#d00000] drop-shadow-sm flex items-center gap-1">
+                🏫 โรงเรียนบีคอนเฮาส์แย้มสอาดรังสิต
+            </span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="clockDisplay" class="bg-white/50 px-2 py-0.5 rounded-md shadow-sm">12:00 PM</div>
+        </div>
+    </nav>
+
+    <!-- Header / Widget ค้นหา -->
+    <header class="container mx-auto px-4 pt-10 pb-6 max-w-3xl relative z-10 flex flex-col items-center">
+        <!-- Spotlight Search Widget -->
+        <div class="spotlight-search w-full p-2 flex items-center gap-3 relative transform transition-all duration-300 hover:shadow-2xl">
+            <div class="pl-4 text-2xl">🔍</div>
+            <input type="text" id="searchInput" class="search-input w-full bg-transparent text-xl py-3 placeholder-gray-400 font-medium" placeholder="ค้นหาไฟล์สื่อการสอน...">
+            <button id="searchButton" class="bg-gradient-to-r from-[#ffb5a7] to-[#ff99c8] hover:from-[#ff99c8] hover:to-[#ffb5a7] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition-transform transform active:scale-95 whitespace-nowrap mr-2">
+                ค้นหา
+            </button>
+            
+            <!-- แก๊งเด็กนักเรียนแอบอยู่บนช่องค้นหา -->
+            <div class="absolute -top-[52px] left-10 w-28 h-16 z-0 drop-shadow-sm pointer-events-none">
+                <svg viewBox="0 0 100 60" class="w-full h-full">
+                    <path d="M15,60 C15,35 45,35 45,60 Z" fill="#a0c4ff"/>
+                    <circle cx="30" cy="30" r="14" fill="#ffdac1"/>
+                    <path d="M16,30 C16,10 44,10 44,30 Z" fill="#343a40"/>
+                    <rect x="18" y="45" width="24" height="15" fill="#fff" transform="rotate(-15 30 50)" rx="2"/>
+                    <circle cx="26" cy="28" r="1.5" fill="#222"/>
+                    <circle cx="34" cy="28" r="1.5" fill="#222"/>
+                    <path d="M28,33 Q30,36 32,33" fill="none" stroke="#222" stroke-width="1.5"/>
+                    <path d="M55,60 C55,40 85,40 85,60 Z" fill="#ffadad"/>
+                    <circle cx="70" cy="35" r="12" fill="#ffdac1"/>
+                    <path d="M58,40 C58,20 82,20 82,40 L78,50 L62,50 Z" fill="#4a4e69"/>
+                    <rect x="60" y="50" width="20" height="12" fill="#fff" transform="rotate(10 70 55)" rx="2"/>
+                    <circle cx="67" cy="34" r="1.5" fill="#222"/>
+                    <circle cx="73" cy="34" r="1.5" fill="#222"/>
+                    <path d="M68,38 Q70,40 72,38" fill="none" stroke="#222" stroke-width="1.5"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- ปุ่มเปิดป๊อปอัป โหลดเอกสาร/แผนการสอน -->
+        <div class="mt-6 flex gap-3 relative z-20">
+            <button id="openDownloadModalBtn" class="bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 font-bold py-2.5 px-6 rounded-full shadow-lg transition-transform transform hover:-translate-y-1 flex items-center gap-2 border border-white/50">
+                <span class="text-xl">🗂️</span> โหลดเอกสาร / แผนการสอน
+            </button>
+        </div>
+    </header>
+
+    <!-- ปรับ Layout ให้มี 2 ฝั่ง: หน้าต่างโปรแกรม (ซ้าย) และ โน้ตแผนการสอน (ขวา) -->
+    <div class="container mx-auto px-4 md:px-6 max-w-[1200px] relative z-10 flex flex-col md:flex-row gap-6 items-start pb-10">
+        
+        <!-- ฝั่งซ้าย: พื้นที่แสดงหน้าต่าง (Windows) สำหรับแต่ละหน่วย -->
+        <main class="w-full md:w-2/3 lg:w-3/4" id="desktopContainer">
+            <!-- โฟลเดอร์/หน้าต่าง จะถูกสร้างด้วย JavaScript -->
+        </main>
+
+        <!-- ฝั่งขวา: วิดเจ็ตโน้ตแผนการสอน (Sticky Note App) -->
+        <aside class="w-full md:w-1/3 lg:w-1/4 sticky top-16 z-20">
+            
+            <!-- ภาพครูนั่งทำงาน (ตกแต่ง) -->
+            <div class="flex justify-center mb-[-15px] relative z-20">
+                <svg width="120" height="95" viewBox="0 0 150 120" class="drop-shadow-lg transform hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="playPopSound()">
+                    <rect x="55" y="60" width="40" height="50" fill="#ff99c8" rx="5"/>
+                    <rect x="65" y="100" width="5" height="20" fill="#6c757d"/>
+                    <rect x="80" y="100" width="5" height="20" fill="#6c757d"/>
+                    <path d="M50,90 C50,60 100,60 100,90 Z" fill="#9bf6ff"/>
+                    <circle cx="75" cy="45" r="18" fill="#ffdac1"/>
+                    <path d="M55,45 C55,10 95,10 95,45 C95,55 90,65 85,75 L65,75 C60,65 55,55 55,45 Z" fill="#4a4e69"/>
+                    <circle cx="68" cy="42" r="5" fill="none" stroke="#222" stroke-width="2"/>
+                    <circle cx="82" cy="42" r="5" fill="none" stroke="#222" stroke-width="2"/>
+                    <line x1="73" y1="42" x2="77" y2="42" stroke="#222" stroke-width="2"/>
+                    <path d="M70,48 Q75,52 80,48" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+                    <rect x="30" y="80" width="90" height="40" fill="#d4a373" rx="3"/>
+                    <rect x="25" y="80" width="100" height="8" fill="#bc8a5f" rx="2"/>
+                    <polygon points="60,80 90,80 85,65 65,65" fill="#e9ecef"/>
+                    <rect x="55" y="80" width="40" height="4" fill="#ced4da" rx="1"/>
+                    <circle cx="75" cy="72" r="2" fill="#adb5bd"/>
+                    <rect x="40" y="65" width="10" height="15" fill="#ffadad" rx="1"/>
+                </svg>
+            </div>
+
+            <!-- วิดเจ็ต Sticky Note -->
+            <div class="bg-[#fff9c4] rounded-br-3xl rounded-tl-md rounded-tr-md rounded-bl-md shadow-[5px_5px_15px_rgba(0,0,0,0.15)] relative border border-[#f4d03f]/50 overflow-hidden">
+                
+                <!-- แถบ Title bar ของ Sticky Note -->
+                <div class="bg-[#fbc02d] px-3 py-2 flex items-center justify-between cursor-move">
+                    <span class="text-yellow-900 font-bold text-sm">📝 แผนการสอน (Sticky Note)</span>
+                    <div class="os-buttons">
+                        <div class="os-btn os-btn-close w-2.5 h-2.5"></div>
+                    </div>
+                </div>
+
+                <div class="p-5 pt-3">
+                    <!-- ส่วนหัวของโน้ต -->
+                    <div class="border-b-2 border-dashed border-[#f4a261]/50 pb-2 mb-3">
+                        <h3 id="planWeekTitle" class="text-[1.2rem] font-bold text-[#d00000] text-center leading-tight">
+                            สัปดาห์ที่ 1
+                        </h3>
+                        <p id="planDateRange" class="text-center text-[#e76f51] font-bold text-sm mt-0.5">
+                            18-22 พ.ค. 69
+                        </p>
+                    </div>
+                    
+                    <!-- กล่องข้อความแผนการสอนรายวัน -->
+                    <ul id="dailyPlanContainer" class="space-y-3 text-gray-800 text-[0.95rem] min-h-[200px] max-h-[45vh] overflow-y-auto custom-scrollbar pr-2">
+                        <!-- ข้อมูลรายวันจะถูกแทรกตรงนี้ -->
+                    </ul>
+
+                    <!-- ปุ่มเลื่อนสัปดาห์ ถัดไป/ก่อนหน้า -->
+                    <div class="flex justify-between items-center mt-4 pt-3 border-t border-[#f4a261]/30">
+                        <button id="prevWeekBtn" class="bg-[#f4a261] hover:bg-[#e76f51] text-white text-sm font-bold py-1 px-2.5 rounded shadow transition-colors">
+                            ◀ ก่อนหน้า
+                        </button>
+                        <span id="weekIndicator" class="text-xs font-bold text-gray-500">1/21</span>
+                        <button id="nextWeekBtn" class="bg-[#f4a261] hover:bg-[#e76f51] text-white text-sm font-bold py-1 px-2.5 rounded shadow transition-colors">
+                            ถัดไป ▶
+                        </button>
+                    </div>
+
+                    <!-- ปุ่มดูโครงการสอนทั้งหมดตรงนี้ -->
+                    <button id="openFullPlanBtn" class="w-full mt-4 bg-white/60 hover:bg-white text-[#d00000] font-bold py-2 px-4 rounded-lg shadow-sm border border-[#f4a261]/50 transition-colors flex items-center justify-center gap-2 text-sm">
+                        <span>📋</span> ดูโครงการสอนย่อทั้งหมด
+                    </button>
+                </div>
+                
+                <!-- พับมุมกระดาษด้านล่างขวา -->
+                <div class="absolute bottom-0 right-0 w-8 h-8 bg-gradient-to-tl from-[#e6c13d] to-transparent rounded-tl-lg shadow-[-2px_-2px_2px_rgba(0,0,0,0.05)] pointer-events-none"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal โครงการสอนย่อทั้งหมด (ซ่อนไว้เป็นค่าเริ่มต้น) -->
+    <div id="fullPlanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div class="os-window w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col m-0" id="fullPlanModalContent">
+            <!-- Header Window -->
+            <div class="os-titlebar flex justify-between">
+                <div class="os-buttons">
+                    <button id="closeFullPlanBtn" class="os-btn os-btn-close hover:brightness-90 transition-all cursor-pointer flex justify-center items-center group"></button>
+                    <div class="os-btn os-btn-min"></div>
+                    <div class="os-btn os-btn-max"></div>
+                </div>
+                <div class="font-bold text-gray-700 text-sm ml-4">โครงการสอนย่อ เทอม 1/2569</div>
+                <div class="w-12"></div> <!-- Spacer for centering -->
+            </div>
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar bg-[#f8f9fa] flex-1" id="fullPlanListContainer">
+                <!-- ข้อมูลถูกแทรกตรงนี้ -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ดาวน์โหลดเอกสาร (เพิ่มใหม่) -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div class="os-window w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col m-0" id="downloadModalContent">
+            <!-- Header Window -->
+            <div class="os-titlebar flex justify-between">
+                <div class="os-buttons">
+                    <button id="closeDownloadBtn" class="os-btn os-btn-close hover:brightness-90 transition-all cursor-pointer flex justify-center items-center group"></button>
+                    <div class="os-btn os-btn-min"></div>
+                    <div class="os-btn os-btn-max"></div>
+                </div>
+                <div class="font-bold text-gray-700 text-sm ml-4">🗂️ ดาวน์โหลดเอกสารสำหรับคุณครู</div>
+                <div class="w-12"></div>
+            </div>
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto custom-scrollbar bg-[#f8f9fa] flex-1">
+                <!-- โครงการสอนย่อ -->
+                <div class="mb-6">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3 border-b-2 border-[#ffb5a7] pb-1 inline-block">📋 โครงการสอนย่อ</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <!-- ลิงก์ตรงนี้ถูกอัปเดตเป็นลิงก์ Google Drive ของคุณครูแล้ว -->
+                        <a href="https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" target="_blank" class="download-link bg-white p-3 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between hover:shadow-md transition-all group" data-filename="โครงการสอนย่อ ป.3 เทอม 1 ปี 2569">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl drop-shadow-sm">📄</span>
+                                <div>
+                                    <div class="font-bold text-gray-700 group-hover:text-[#d00000] transition-colors">โครงการสอนย่อ ป.3 เทอม 1 ปี 2569</div>
+                                    <div class="text-xs text-gray-500">Google Drive Folder</div>
+                                </div>
+                            </div>
+                            <span class="bg-[#a0c4ff] text-white px-3 py-1 rounded-full text-sm font-bold group-hover:bg-[#8eacff]">เปิดโฟลเดอร์</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- แผนการสอนรายหน่วย -->
+                <div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-3 border-b-2 border-[#a0c4ff] pb-1 inline-block">📁 แผนการสอนหน่วยการเรียนรู้</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="unitPlanList">
+                        <!-- รายการจะถูกสร้างด้วย JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (เด้งเตือนเมื่อกดดาวน์โหลด) -->
+    <div id="toastNotification" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-md border border-gray-200 text-gray-800 px-6 py-3 rounded-full shadow-2xl z-50 flex items-center gap-3 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none font-bold">
+        ✅ <span id="toastMessage">เปิดลิงก์โครงการสอนย่อแล้วค่ะ!</span>
+    </div>
+
+    <script>
+        // --- นาฬิกาบน Menu bar ---
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('clockDisplay').textContent = hours + ':' + minutes + ' ' + ampm;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- ระบบเสียงคลิกน่ารักๆ ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function playPopSound() {
+            if (!audioCtx) audioCtx = new AudioContext();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 0.1);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+                playPopSound();
+            }
+        });
+
+        // ข้อมูลสื่อการสอน
+        const curriculumUnits = [
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 1",
+                books: [
+                    { title: "พยางค์", url: "https://canva.link/kz2xur6k2vn91dt", color: "#ffadad" },
+                    { title: "คำ", url: "https://canva.link/kz2xur6k2vn91dt", color: "#ffd6a5" },
+                    { title: "คัดลายมือ", url: "https://canva.link/2hk3sli3wvibcxj", color: "#fdffb6" },
+                    { title: "การอ่านสะกดคำ", url: "https://canva.link/biljo0vxm51hxfg", color: "#caffbf" },
+                    { title: "ปฏิบัติการสายลับจิ๋ว", url: "https://canva.link/ay40iz3u8gidm81", color: "#9bf6ff" },
+                    { title: "การอ่านเป็นคำ", url: "https://canva.link/jval2b9k73phovt", color: "#a0c4ff" },
+                    { title: "แต่เด็กซื่อไว้", url: "https://canva.link/pcoobhvvuyp432h", color: "#bdb2ff" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 2",
+                books: [
+                    { title: "แม่ไก่อยู่ในตะกร้า", url: "https://canva.link/nzecu0tr0fz72x9", color: "#ffc6ff" },
+                    { title: "มาตรา ก กา", url: "https://canva.link/fpvsefgfv5hxw42", color: "#ff99c8" },
+                    { title: "แม่ กง กม เกย เกอว", url: "https://canva.link/aa1xgexa2hxkzc3", color: "#d0f4de" },
+                    { title: "การปฏิบัติตนในการอ่าน", url: "https://canva.link/x9k03mmsjtjxks0", color: "#fcf6bd" },
+                    { title: "ทำดีอย่าหวั่นไหว", url: "https://canva.link/msu9dycivya1qpo", color: "#e4c1f9" },
+                    { title: "การเขียนบรรยาย", url: "https://canva.link/1qybv0jxnyz5csa", color: "#ffb5a7" },
+                    { title: "หาข้อคิดจากการอ่าน", url: "https://canva.link/xtae9j2j2jfepk4", color: "#9bf6ff" },
+                    { title: "ตั้งและตอบคำถาม", url: "https://canva.link/jqwfjvpg6yfxwei", color: "#a0c4ff" },
+                    { title: "ป่านี้มีคุณ", url: "https://canva.link/xizxqv768lrbb74", color: "#ffd6a5" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 3",
+                books: [
+                    { title: "มาตรา กก กด กน กบ", url: "https://canva.link/ljw9buvfkjl8xya", color: "#ffadad" },
+                    { title: "สื่อเพิ่มเติม 1", url: "https://canva.link/nfva25i0c3poxfe", color: "#fdffb6" },
+                    { title: "สื่อเพิ่มเติม 2", url: "https://canva.link/b3tnz6bx3vifqgq", color: "#caffbf" },
+                    { title: "สื่อเพิ่มเติม 3", url: "https://canva.link/flo25ruj6adgvvp", color: "#9bf6ff" },
+                    { title: "อาหารดี ชีวีมีสุข", url: "https://canva.link/ld14zi3vblfptjb", color: "#bdb2ff" },
+                    { title: "สนุกกับการผันอักษร", url: "https://canva.link/j4s3ww08bo8umdw", color: "#ffc6ff" },
+                    { title: "สื่อเพิ่มเติม 4", url: "https://canva.link/h09nmsaf6e50zy2", color: "#d0f4de" },
+                    { title: "สื่อเพิ่มเติม 5", url: "https://canva.link/b3hik85ny99i0n2", color: "#fcf6bd" },
+                    { title: "การพูดสื่อสาร", url: "https://canva.link/8oh4abtdh23p11s", color: "#e4c1f9" },
+                    { title: "การอ่านในใจ", url: "https://canva.link/l4gwk7kxak3aghi", color: "#ffb5a7" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 4",
+                books: [
+                    { title: "ควบกล้ำ พาเพลิน", url: "https://canva.link/lnhbdbzagqvou3u", color: "#a0c4ff" },
+                    { title: "อักษรนำ พาสนุก", url: "https://canva.link/c63dr5po0tljqy6", color: "#ffd6a5" },
+                    { title: "พลังงานคือชีวิต", url: "https://canva.link/1tiqyr04fgpecyo", color: "#ffadad" },
+                    { title: "เขียนเรื่องตามจินตนาการ", url: "https://canva.link/e9vyqs5io9svzef", color: "#fdffb6" },
+                    { title: "เด็กเอ๋ยเด็กน้อย", url: "https://canva.link/rjgekirs22rxumv", color: "#caffbf" },
+                    { title: "บทอาขยาน", url: "https://canva.link/rjgekirs22rxumv", color: "#9bf6ff" },
+                    { title: "การเขียนบรรยาย", url: "https://canva.link/1qybv0jxnyz5csa", color: "#bdb2ff" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 5",
+                books: [
+                    { title: "ชนิดของคำจำขึ้นใจ", url: "https://canva.link/n2a0tmslp1nfmwl", color: "#ffc6ff" },
+                    { title: "ส่งข่าวเล่าเรื่อง", url: "https://canva.link/liu0d8um68wk7zj", color: "#d0f4de" },
+                    { title: "จดหมายลาครู", url: "https://canva.link/liu0d8um68wk7zj", color: "#fcf6bd" },
+                    { title: "ประโยคและชนิด", url: "https://canva.link/l3lsthco9igjqlh", color: "#e4c1f9" },
+                    { title: "ปริศนาคำทาย", url: "https://canva.link/543eeqklvn7twaj", color: "#ffb5a7" },
+                    { title: "เพลงพื้นบ้าน", url: "https://canva.link/lmhkg9citl0crgh", color: "#a0c4ff" },
+                    { title: "ลูกแกะของซาฟียะห์", url: "https://canva.link/0ije2fabg050vlr", color: "#ffd6a5" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 6",
+                books: [
+                    { title: "ประ/ไม่ประวิสรรชนีย์", url: "https://canva.link/5jf04eh1w3f2g0x", color: "#ffadad" },
+                    { title: "ความฝันเป็นจริงได้", url: "https://canva.link/ilar0wdvwvlqgq5", color: "#fdffb6" },
+                    { title: "คำที่ใช้ รร", url: "https://canva.link/ci1sl8rldyvkdft", color: "#caffbf" },
+                    { title: "บัน และบรร", url: "https://canva.link/zqooo6dzx46if35", color: "#9bf6ff" },
+                    { title: "นอกเมืองในกรุง", url: "https://canva.link/yhscx8vujtgelqg", color: "#bdb2ff" },
+                    { title: "การเลือกอ่านหนังสือ", url: "https://canva.link/ans7yxfn311e3kw", color: "#ffc6ff" },
+                    { title: "การอ่านคำโฆษณา", url: "https://canva.link/i7ye17eut8z804r", color: "#d0f4de" },
+                    { title: "กาเหว่าที่กลางกรุง", url: "https://canva.link/32mhwt4j32crfxf", color: "#fcf6bd" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 7",
+                books: [
+                    { title: "คำคล้องจอง", url: "https://canva.link/n1oqyweu7o60722", color: "#e4c1f9" },
+                    { title: "คำขวัญ", url: "https://canva.link/maf2uqcz6tjfsqq", color: "#ffb5a7" },
+                    { title: "คำพ้องรูป", url: "https://canva.link/g9n2fhpr2emcmax", color: "#a0c4ff" },
+                    { title: "คำพ้องเสียง", url: "https://canva.link/dvbuwwjdy91gyn8", color: "#ffd6a5" },
+                    { title: "ภูมิใจภาษาไทยของเรา", url: "https://canva.link/91hcqp2sn81j2tv", color: "#ffadad" },
+                    { title: "ประชาธิปไตย ใบเล็ก", url: "https://canva.link/3f4evhk3gcmpw1q", color: "#fdffb6" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 8",
+                books: [
+                    { title: "คำที่มี ฤ ฤา", url: "https://canva.link/22hippgwr9luafx", color: "#caffbf" },
+                    { title: "อักษรการันต์", url: "https://canva.link/2bu02e5nua8gj0j", color: "#9bf6ff" },
+                    { title: "คิดไป รู้ไป", url: "https://canva.link/wlkfekzcafdo0cj", color: "#bdb2ff" },
+                    { title: "กระต่ายไม่ตื่นตูม", url: "https://canva.link/6vkhr7fn6q23k9b", color: "#ffc6ff" },
+                    { title: "การลำดับเหตุการณ์", url: "https://canva.link/tz36ue6c65mhavk", color: "#d0f4de" },
+                    { title: "คาดคะเนเหตุการณ์", url: "https://canva.link/tz36ue6c65mhavk", color: "#fcf6bd" },
+                    { title: "ของดีในตำบล", url: "https://canva.link/1g5fggk1fftbatf", color: "#e4c1f9" },
+                    { title: "จับใจความสำคัญ", url: "https://canva.link/9ov0q8u1ihk9bdl", color: "#ffb5a7" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 9",
+                books: [
+                    { title: "ภาษาถิ่นน่ารู้", url: "https://canva.link/dwapv4sw7sxmp95", color: "#a0c4ff" },
+                    { title: "ธรรมชาติเจ้าเอย", url: "https://canva.link/bdmyn963o1x171m", color: "#ffd6a5" },
+                    { title: "การฟังและดู", url: "https://canva.link/93eyif8besv57r7", color: "#ffadad" },
+                    { title: "แสดงความคิดเห็น", url: "https://canva.link/6etlf53ba8dwpad", color: "#fdffb6" },
+                    { title: "เล่นคำทาย", url: "https://canva.link/lya3yk4pvylzzri", color: "#caffbf" }
+                ]
+            },
+            {
+                unitName: "หน่วยการเรียนรู้ที่ 10",
+                books: [
+                    { title: "การใช้พจนานุกรม", url: "https://canva.link/jnzw6zuu48ry0zc", color: "#9bf6ff" },
+                    { title: "ธนูดอกไม้ กับเจ้าชายน้อย", url: "https://canva.link/nsdpyxynh41v06s", color: "#bdb2ff" },
+                    { title: "บันทึกความหลัง", url: "https://canva.link/j5h3xzb4d6pcu16", color: "#ffc6ff" },
+                    { title: "แผนภาพ", url: "https://canva.link/3fst7i9manlajk8", color: "#d0f4de" },
+                    { title: "แผนที่", url: "https://canva.link/3fst7i9manlajk8", color: "#fcf6bd" },
+                    { title: "แผนภูมิ", url: "https://canva.link/3fst7i9manlajk8", color: "#e4c1f9" },
+                    { title: "เขียนบันทึกประจำวัน", url: "https://canva.link/j21l3av707wrmjx", color: "#ffb5a7" },
+                    { title: "เครื่องหมายวรรคตอน", url: "https://canva.link/rxryyclhz254207", color: "#a0c4ff" }
+                ]
+            }
+        ];
+
+        const desktopContainer = document.getElementById('desktopContainer');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+
+        // ฟังก์ชันสร้างไอคอนไฟล์ 1 ชิ้น
+        function createFileElement(book) {
+            const a = document.createElement('a');
+            a.href = book.url;
+            a.target = "_blank";
+            a.className = `desktop-file group`;
+            a.title = `คลิกเพื่อเปิดไฟล์: ${book.title}`;
+            a.addEventListener('click', playPopSound);
+
+            // ใช้ SVG วาดเป็นรูปไฟล์เอกสาร/สมุดโน้ต น่ารักๆ
+            a.innerHTML = `
+                <div class="relative w-16 h-20 mb-1 transition-transform duration-200 group-hover:scale-110">
+                    <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-md">
+                        <!-- ตัวไฟล์ -->
+                        <path d="M10,10 L65,10 L90,35 L90,110 C90,115 85,120 80,120 L20,120 C15,120 10,115 10,110 Z" fill="${book.color}" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>
+                        <!-- รอยพับมุมกระดาษ -->
+                        <path d="M65,10 L65,35 C65,38 67,40 70,40 L90,35 Z" fill="rgba(255,255,255,0.6)" />
+                        <!-- ลายเส้นบนเอกสาร -->
+                        <rect x="25" y="55" width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
+                        <rect x="25" y="70" width="40" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
+                        <rect x="25" y="85" width="30" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
+                        <!-- คลิปหนีบกระดาษน่ารักๆ (บางไฟล์มี) -->
+                        ${Math.random() > 0.5 ? `<path d="M40,5 L40,25 C40,28 44,28 44,25 L44,8 C44,3 52,3 52,10 L52,30 C52,40 32,40 32,30 L32,15" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>` : ''}
+                    </svg>
+                </div>
+                <span class="file-name">${book.title}</span>
+            `;
+            return a;
+        }
+
+        // ฟังก์ชันแสดงผลหน้าต่าง (Windows) แยกตามหน่วย
+        function renderCurriculum(units) {
+            desktopContainer.innerHTML = ''; 
+            let hasResults = false;
+            let animationDelay = 0;
+
+            units.forEach((unit, index) => {
+                if (unit.books.length === 0) return; 
+                hasResults = true;
+
+                // สร้างหน้าต่าง OS Window
+                const windowContainer = document.createElement('div');
+                windowContainer.className = 'os-window';
+                // เรียงลำดับการเด้งขึ้นมา
+                windowContainer.style.animationDelay = `${animationDelay}s`;
+                animationDelay += 0.1;
+
+                // Title bar ของหน้าต่าง
+                const titleBar = document.createElement('div');
+                titleBar.className = 'os-titlebar';
+                titleBar.innerHTML = `
+                    <div class="os-buttons">
+                        <div class="os-btn os-btn-close"></div>
+                        <div class="os-btn os-btn-min"></div>
+                        <div class="os-btn os-btn-max"></div>
+                    </div>
+                    <div class="ml-4 font-bold text-gray-700 text-[0.95rem] flex items-center gap-2">
+                        <span>📁</span> ${unit.unitName}
+                    </div>
+                `;
+                windowContainer.appendChild(titleBar);
+
+                // พื้นที่วางไฟล์ (Grid)
+                const contentArea = document.createElement('div');
+                contentArea.className = 'p-5 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center bg-white/40';
+
+                unit.books.forEach(book => {
+                    const fileEl = createFileElement(book);
+                    contentArea.appendChild(fileEl);
+                });
+
+                windowContainer.appendChild(contentArea);
+                desktopContainer.appendChild(windowContainer);
+            });
+
+            if (!hasResults) {
+                desktopContainer.innerHTML = `
+                    <div class="os-window p-10 text-center">
+                        <div class="text-6xl mb-4 opacity-50">🗑️</div>
+                        <p class="text-xl font-bold text-gray-700 mb-2">ไม่พบไฟล์ที่ค้นหา</p>
+                        <p class="text-gray-500">ลองค้นหาด้วยคำอื่นดูสิคะ</p>
+                    </div>`;
+            }
+        }
+
+        renderCurriculum(curriculumUnits);
+
+        // ระบบค้นหา
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const filteredUnits = curriculumUnits.map(unit => {
+                return {
+                    unitName: unit.unitName,
+                    books: unit.books.filter(book => book.title.toLowerCase().includes(searchTerm))
+                };
+            });
+            renderCurriculum(filteredUnits);
+        }
+
+        searchInput.addEventListener('input', performSearch);
+        searchButton.addEventListener('click', () => performSearch());
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+
+        // --- ระบบแผนการสอนรายสัปดาห์ ---
+        const weeklyPlans = [
+            {
+                week: 1, dateRange: "18-22 พ.ค. 69", startDate: new Date("2026-05-18"), endDate: new Date("2026-05-22"),
+                days: [
+                    { day: "วันจันทร์", topics: ["พยางค์ และคำ (หน่วยที่ 1)"] },
+                    { day: "วันอังคาร", topics: ["พยางค์ และคำ (ทำแบบฝึกหัด)"] },
+                    { day: "วันพุธ", topics: ["การอ่านสะกดคำ (สระเดี่ยว/ประสม)"] },
+                    { day: "วันพฤหัสบดี", topics: ["การอ่านสะกดคำ (สระเปลี่ยนรูป)"] },
+                    { day: "วันศุกร์", topics: ["อ่านภาษาพาทีเรื่อง ปฏิบัติการสายลับจิ๋ว"] }
+                ]
+            },
+            {
+                week: 2, dateRange: "25-29 พ.ค. 69", startDate: new Date("2026-05-25"), endDate: new Date("2026-05-29"),
+                days: [
+                    { day: "วันจันทร์", topics: ["การอ่านเป็นคำ"] },
+                    { day: "วันอังคาร", topics: ["อ่านภาษาพาทีเรื่อง แต่เด็กซื่อไว้"] },
+                    { day: "วันพุธ", topics: ["สรุปข้อคิด แต่เด็กซื่อไว้"] },
+                    { day: "วันพฤหัสบดี", topics: ["คัดลายมือ"] },
+                    { day: "วันศุกร์", topics: ["ฝึกทักษะและทบทวนคัดลายมือ"] }
+                ]
+            },
+            {
+                week: 3, dateRange: "2-5 มิ.ย. 69", startDate: new Date("2026-06-02"), endDate: new Date("2026-06-05"),
+                days: [
+                    { day: "วันอังคาร", topics: ["ชิ้นงาน หน่วย 1 เขียนสะกดคำ"] },
+                    { day: "วันพุธ", topics: ["ทดสอบท้ายหน่วย 1"] },
+                    { day: "วันพฤหัสบดี", topics: ["อ่านวรรณคดีลำนำ: แม่ไก่อยู่ในตะกร้า"] },
+                    { day: "วันศุกร์", topics: ["สรุปความรู้ แม่ไก่อยู่ในตะกร้า"] }
+                ]
+            },
+            {
+                week: 4, dateRange: "8-12 มิ.ย. 69", startDate: new Date("2026-06-08"), endDate: new Date("2026-06-12"),
+                days: [
+                    { day: "วันจันทร์", topics: ["มาตรา ก กา รู้ว่าไม่มีตัวสะกด"] },
+                    { day: "วันอังคาร", topics: ["มาตราตัวสะกดแม่ กง กม"] },
+                    { day: "วันพุธ", topics: ["มาตราตัวสะกดแม่ เกย เกอว"] },
+                    { day: "วันพฤหัสบดี", topics: ["การปฏิบัติตนในการอ่าน"] },
+                    { day: "วันศุกร์", topics: ["ทบทวนมาตราตัวสะกด"] }
+                ]
+            },
+            {
+                week: 5, dateRange: "15-19 มิ.ย. 69", startDate: new Date("2026-06-15"), endDate: new Date("2026-06-19"),
+                days: [
+                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: ทำดีอย่าหวั่นไหว"] },
+                    { day: "วันอังคาร", topics: ["การหาข้อคิดจากการอ่าน"] },
+                    { day: "วันพุธ", topics: ["การเขียนบรรยาย (วันสุนทรภู่)"] },
+                    { day: "วันพฤหัสบดี", topics: ["กิจกรรมวันสุนทรภู่"] },
+                    { day: "วันศุกร์", topics: ["ทบทวนและตรวจชิ้นงาน"] }
+                ]
+            },
+            {
+                week: 6, dateRange: "22-26 มิ.ย. 69", startDate: new Date("2026-06-22"), endDate: new Date("2026-06-26"),
+                days: [
+                    { day: "วันจันทร์", topics: ["การตั้งคำถามจากการอ่าน"] },
+                    { day: "วันอังคาร", topics: ["การตอบคำถามจากการอ่าน"] },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 2 (มาตรา ก กา / ตรงมาตรา)"] },
+                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 2"] },
+                    { day: "วันศุกร์", topics: ["อ่านภาษาพาที: ป่านี้มีคุณ"] }
+                ]
+            },
+            {
+                week: 7, dateRange: "29 มิ.ย.-3 ก.ค. 69", startDate: new Date("2026-06-29"), endDate: new Date("2026-07-03"),
+                days: [
+                    { day: "วันจันทร์", topics: ["มาตราตัวสะกด กก กด"] },
+                    { day: "วันอังคาร", topics: ["มาตราตัวสะกด กน กบ"] },
+                    { day: "วันพุธ", topics: ["อ่านภาษาพาที: อาหารดี ชีวีมีสุข"] },
+                    { day: "วันพฤหัสบดี", topics: ["สนุกกับการผันอักษร (อักษรกลาง/สูง)"] },
+                    { day: "วันศุกร์", topics: ["สนุกกับการผันอักษร (อักษรต่ำ)"] }
+                ]
+            },
+            {
+                week: 8, dateRange: "6-10 ก.ค. 69", startDate: new Date("2026-07-06"), endDate: new Date("2026-07-10"),
+                days: [
+                    { day: "วันจันทร์", topics: ["การพูดสื่อสาร (พูดในโอกาสต่างๆ)"] },
+                    { day: "วันอังคาร", topics: ["การอ่านในใจเรื่องพระคุณแม่"] },
+                    { day: "วันพุธ", topics: ["สรุปข้อคิดและทำแบบฝึกหัด"] },
+                    { day: "วันพฤหัสบดี", topics: ["ชิ้นงาน หน่วย 3 (เขียนคำตัวสะกดไม่ตรงมาตรา)"] },
+                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 3"] }
+                ]
+            },
+            {
+                week: 9, dateRange: "13-17 ก.ค. 69", startDate: new Date("2026-07-13"), endDate: new Date("2026-07-17"),
+                days: [
+                    { day: "จันทร์-พฤหัส", topics: ["ทบทวนเนื้อหาสอบกลางภาค"] },
+                    { day: "ศุกร์ (17 ก.ค.)", topics: ["สอบกลางภาค 1/2569"] }
+                ]
+            },
+            {
+                week: 10, dateRange: "20-24 ก.ค. 69", startDate: new Date("2026-07-20"), endDate: new Date("2026-07-24"),
+                days: [
+                    { day: "จันทร์ (20 ก.ค.)", topics: ["สอบกลางภาค 1/2569 (ต่อ)"] },
+                    { day: "อังคาร-ศุกร์", topics: ["แจ้งผลสอบ / ทบทวนเพิ่มเติม"] }
+                ]
+            },
+            {
+                week: 11, dateRange: "27, 31 ก.ค. 69", startDate: new Date("2026-07-27"), endDate: new Date("2026-07-31"),
+                days: [
+                    { day: "วันจันทร์", topics: ["ควบกล้ำ พาเพลิน"] },
+                    { day: "วันศุกร์", topics: ["อักษรนำ พาสนุก"] }
+                ]
+            },
+            {
+                week: 12, dateRange: "3-7 ส.ค. 69", startDate: new Date("2026-08-03"), endDate: new Date("2026-08-07"),
+                days: [
+                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: พลังงานคือชีวิต"] },
+                    { day: "วันอังคาร", topics: ["สรุปใจความสำคัญ พลังงานคือชีวิต"] },
+                    { day: "วันพุธ", topics: ["การเขียนเรื่องตามจินตนาการ"] },
+                    { day: "วันพฤหัสบดี", topics: ["ฝึกเขียนเรื่องตามจินตนาการ"] },
+                    { day: "วันศุกร์", topics: ["นำเสนอผลงานเขียน"] }
+                ]
+            },
+            {
+                week: 13, dateRange: "10-14 ส.ค. 69", startDate: new Date("2026-08-10"), endDate: new Date("2026-08-14"),
+                days: [
+                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: เด็กเอ๋ยเด็กน้อย"] },
+                    { day: "วันพุธ", topics: ["วิเคราะห์คุณค่า เด็กเอ๋ยเด็กน้อย"] },
+                    { day: "วันพฤหัสบดี", topics: ["บทอาขยาน (เด็กเอ๋ยเด็กน้อย)"] },
+                    { day: "วันศุกร์", topics: ["บทอาขยาน (วิชาหนาเจ้า)"] }
+                ]
+            },
+            {
+                week: 14, dateRange: "17-21 ส.ค. 69", startDate: new Date("2026-08-17"), endDate: new Date("2026-08-21"),
+                days: [
+                    { day: "วันจันทร์", topics: ["การเขียนบรรยาย"] },
+                    { day: "วันอังคาร", topics: ["ฝึกฝนการเขียนบรรยาย"] },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 4 ค้นหาคำควบกล้ำ"] },
+                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 4"] },
+                    { day: "วันศุกร์", topics: ["เฉลยและทบทวนเนื้อหา"] }
+                ]
+            },
+            {
+                week: 15, dateRange: "24-28 ส.ค. 69", startDate: new Date("2026-08-24"), endDate: new Date("2026-08-28"),
+                days: [
+                    { day: "วันจันทร์", topics: ["ชนิดของคำจำขึ้นใจ (คำนาม)"] },
+                    { day: "วันอังคาร", topics: ["ชนิดของคำจำขึ้นใจ (คำสรรพนาม)"] },
+                    { day: "วันพุธ", topics: ["ชนิดของคำจำขึ้นใจ (คำกริยา)"] },
+                    { day: "วันพฤหัสบดี", topics: ["อ่านภาษาพาที: ส่งข่าวเล่าเรื่อง"] },
+                    { day: "วันศุกร์", topics: ["สรุปความรู้เรื่องชนิดของคำ"] }
+                ]
+            },
+            {
+                week: 16, dateRange: "31 ส.ค.-4 ก.ย. 69", startDate: new Date("2026-08-31"), endDate: new Date("2026-09-04"),
+                days: [
+                    { day: "วันจันทร์", topics: ["การเขียนจดหมายลาครู (ลาป่วย)"] },
+                    { day: "วันอังคาร", topics: ["การเขียนจดหมายลาครู (ลากิจ)"] },
+                    { day: "วันพุธ", topics: ["ประโยคบอกเล่า และ ปฏิเสธ"] },
+                    { day: "วันพฤหัสบดี", topics: ["ประโยคคำสั่ง และ ขอร้อง"] },
+                    { day: "วันศุกร์", topics: ["ฝึกแต่งประโยคชนิดต่างๆ"] }
+                ]
+            },
+            {
+                week: 17, dateRange: "7-11 ก.ย. 69", startDate: new Date("2026-09-07"), endDate: new Date("2026-09-11"),
+                days: [
+                    { day: "วันจันทร์", topics: ["ปริศนาคำทาย (ที่มา)"] },
+                    { day: "วันอังคาร", topics: ["กิจกรรมทายปริศนาคำทาย"] },
+                    { day: "วันพุธ", topics: ["เพลงพื้นบ้าน (ความรู้เบื้องต้น)"] },
+                    { day: "วันพฤหัสบดี", topics: ["ตัวอย่างเพลงพื้นบ้าน"] },
+                    { day: "วันศุกร์", topics: ["กิจกรรมร้องเพลงพื้นบ้าน"] }
+                ]
+            },
+            {
+                week: 18, dateRange: "14-18 ก.ย. 69", startDate: new Date("2026-09-14"), endDate: new Date("2026-09-18"),
+                days: [
+                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: ลูกแกะของซาฟียะห์"] },
+                    { day: "วันอังคาร", topics: ["วิเคราะห์ข้อคิดจากเรื่อง"] },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 5 แยกชนิดของคำ"] },
+                    { day: "วันพฤหัสบดี", topics: ["ทบทวนความรู้ก่อนสอบ"] },
+                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 5"] }
+                ]
+            },
+            {
+                week: 19, dateRange: "21-25 ก.ย. 69", startDate: new Date("2026-09-21"), endDate: new Date("2026-09-25"),
+                days: [
+                    { day: "ตลอดสัปดาห์", topics: ["ทบทวนเนื้อหาเตรียมสอบปลายภาค"] }
+                ]
+            },
+            {
+                week: 20, dateRange: "28 ก.ย.-2 ต.ค. 69", startDate: new Date("2026-09-28"), endDate: new Date("2026-10-02"),
+                days: [
+                    { day: "28-30 ก.ย.", topics: ["สอบปลายภาค 1/2569"] },
+                    { day: "1-2 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 1"] }
+                ]
+            },
+            {
+                week: 21, dateRange: "5-9 ต.ค. 69", startDate: new Date("2026-10-05"), endDate: new Date("2026-10-09"),
+                days: [
+                    { day: "5-9 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 2 / ปิดภาคเรียน"] }
+                ]
+            }
+        ];
+
+        let currentWeekIndex = 0;
+
+        function findCurrentWeek() {
+            const today = new Date();
+            today.setHours(0,0,0,0); 
+            for (let i = 0; i < weeklyPlans.length; i++) {
+                if (today >= weeklyPlans[i].startDate && today <= weeklyPlans[i].endDate) {
+                    return i;
+                }
+            }
+            if(today > weeklyPlans[weeklyPlans.length-1].endDate) return weeklyPlans.length - 1;
+            return 0;
+        }
+
+        function renderWeeklyPlan(index) {
+            const plan = weeklyPlans[index];
+            document.getElementById('planWeekTitle').innerHTML = `สัปดาห์ที่ ${plan.week}`;
+            document.getElementById('planDateRange').innerHTML = plan.dateRange;
+            document.getElementById('weekIndicator').innerHTML = `${plan.week} / ${weeklyPlans.length}`;
+
+            const container = document.getElementById('dailyPlanContainer');
+            container.innerHTML = ''; 
+
+            plan.days.forEach(dayInfo => {
+                const li = document.createElement('li');
+                li.className = "flex items-start bg-white/40 p-2 rounded border border-[#f4a261]/20";
+                
+                const icon = document.createElement('span');
+                icon.className = "text-[#e76f51] mr-2 mt-0.5 text-lg leading-none";
+                icon.innerHTML = "📌";
+                
+                const contentDiv = document.createElement('div');
+                const dayTitle = document.createElement('div');
+                dayTitle.className = "font-bold text-[#d00000] text-sm mb-0.5";
+                dayTitle.textContent = dayInfo.day;
+                
+                const topicsUl = document.createElement('ul');
+                topicsUl.className = "text-sm text-gray-700 leading-snug space-y-1";
+                dayInfo.topics.forEach(topic => {
+                    const topicLi = document.createElement('li');
+                    topicLi.textContent = `- ${topic}`;
+                    topicsUl.appendChild(topicLi);
+                });
+
+                contentDiv.appendChild(dayTitle);
+                contentDiv.appendChild(topicsUl);
+                
+                li.appendChild(icon);
+                li.appendChild(contentDiv);
+                
+                container.appendChild(li);
+            });
+
+            document.getElementById('prevWeekBtn').disabled = (index === 0);
+            document.getElementById('prevWeekBtn').style.opacity = (index === 0) ? "0.5" : "1";
+            document.getElementById('nextWeekBtn').disabled = (index === weeklyPlans.length - 1);
+            document.getElementById('nextWeekBtn').style.opacity = (index === weeklyPlans.length - 1) ? "0.5" : "1";
+        }
+
+        document.getElementById('prevWeekBtn').addEventListener('click', () => {
+            if (currentWeekIndex > 0) {
+                currentWeekIndex--;
+                renderWeeklyPlan(currentWeekIndex);
+            }
+        });
+
+        document.getElementById('nextWeekBtn').addEventListener('click', () => {
+            if (currentWeekIndex < weeklyPlans.length - 1) {
+                currentWeekIndex++;
+                renderWeeklyPlan(currentWeekIndex);
+            }
+        });
+
+        currentWeekIndex = findCurrentWeek();
+        renderWeeklyPlan(currentWeekIndex);
+
+        // --- ระบบ Modal โครงการสอนย่อทั้งหมด ---
+        const fullPlanModal = document.getElementById('fullPlanModal');
+        const openFullPlanBtn = document.getElementById('openFullPlanBtn');
+        const closeFullPlanBtn = document.getElementById('closeFullPlanBtn');
+        const fullPlanListContainer = document.getElementById('fullPlanListContainer');
+        const fullPlanModalContent = document.getElementById('fullPlanModalContent');
+
+        function renderFullPlanList() {
+            fullPlanListContainer.innerHTML = ''; 
+            weeklyPlans.forEach(plan => {
+                const weekDiv = document.createElement('div');
+                weekDiv.className = 'mb-6 bg-white p-4 rounded-xl shadow-sm border border-gray-200';
+                
+                const header = document.createElement('h4');
+                header.className = 'text-[1.1rem] font-bold text-gray-800 mb-3 border-b border-gray-200 pb-2 flex justify-between items-center';
+                header.innerHTML = `<span>สัปดาห์ที่ ${plan.week}</span> <span class="text-gray-500 text-sm font-normal">🗓️ ${plan.dateRange}</span>`;
+                weekDiv.appendChild(header);
+
+                const ul = document.createElement('ul');
+                ul.className = 'space-y-3';
+                
+                plan.days.forEach(dayInfo => {
+                    const li = document.createElement('li');
+                    li.className = 'text-sm text-gray-700 flex flex-col';
+                    li.innerHTML = `
+                        <span class="font-bold text-gray-800 bg-gray-100 inline-block px-2 py-0.5 rounded w-fit mb-1">${dayInfo.day}</span>
+                        <ul class="list-disc list-inside pl-2 text-gray-600 space-y-0.5">
+                            ${dayInfo.topics.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    `;
+                    ul.appendChild(li);
+                });
+                
+                weekDiv.appendChild(ul);
+                fullPlanListContainer.appendChild(weekDiv);
+            });
+        }
+
+        openFullPlanBtn.addEventListener('click', () => {
+            renderFullPlanList(); 
+            fullPlanModal.classList.remove('hidden');
+            fullPlanModal.classList.add('flex');
+            setTimeout(() => {
+                fullPlanModal.classList.remove('opacity-0');
+            }, 10);
+        });
+
+        function closeModal() {
+            fullPlanModal.classList.add('opacity-0');
+            setTimeout(() => {
+                fullPlanModal.classList.add('hidden');
+                fullPlanModal.classList.remove('flex');
+            }, 300);
+        }
+
+        closeFullPlanBtn.addEventListener('click', closeModal);
+        fullPlanModal.addEventListener('click', (e) => {
+            if(e.target === fullPlanModal) closeModal();
+        });
+
+        // --- ระบบดาวน์โหลดเอกสาร (Modal ใหม่) ---
+        const downloadModal = document.getElementById('downloadModal');
+        const openDownloadModalBtn = document.getElementById('openDownloadModalBtn');
+        const closeDownloadBtn = document.getElementById('closeDownloadBtn');
+        const unitPlanList = document.getElementById('unitPlanList');
+        const toastNotification = document.getElementById('toastNotification');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // ข้อมูลแผนการสอน 10 หน่วย โดยใช้ลิงก์โฟลเดอร์ Google Drive รวม
+        const GDriveLink = "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing";
+        
+        const downloadablePlans = [
+            { title: "หน่วยที่ 1: สระไทยใช้ประสมคำ", url: GDriveLink },
+            { title: "หน่วยที่ 2: น่าจดจำมาตราตัวสะกด", url: GDriveLink },
+            { title: "หน่วยที่ 3: วรรณยุกต์ สนุกกับการผันอักษร", url: GDriveLink },
+            { title: "หน่วยที่ 4: ใส่ใจคำควบกล้ำ อักษรนำ", url: GDriveLink },
+            { title: "หน่วยที่ 5: ชนิดของคำทำหลายหน้าที่", url: GDriveLink },
+            { title: "หน่วยที่ 6: ประวิสรรชนีย์น่าใส่ใจ", url: GDriveLink },
+            { title: "หน่วยที่ 7: คำคล้องจอง เพื่อนพ้องคำขวัญ", url: GDriveLink },
+            { title: "หน่วยที่ 8: ฤ ฤา และการันต์ หรรษา", url: GDriveLink },
+            { title: "หน่วยที่ 9: สุขสันต์ภาษาถิ่น", url: GDriveLink },
+            { title: "หน่วยที่ 10: การใช้พจนานุกรม", url: GDriveLink }
+        ];
+
+        // สร้างรายการแผนการสอน 10 หน่วย
+        downloadablePlans.forEach(plan => {
+            const a = document.createElement('a');
+            a.href = plan.url; 
+            a.target = "_blank"; // เปิดแท็บใหม่
+            a.className = "download-link bg-white p-3 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between hover:shadow-md transition-all group";
+            a.dataset.filename = plan.title;
+            a.innerHTML = `
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <span class="text-2xl drop-shadow-sm shrink-0">📘</span>
+                    <div class="truncate">
+                        <div class="font-bold text-gray-700 text-[0.85rem] group-hover:text-[#d00000] transition-colors truncate" title="${plan.title}">${plan.title}</div>
+                        <div class="text-[0.65rem] text-gray-400 mt-0.5">Google Drive Folder</div>
+                    </div>
+                </div>
+                <span class="bg-[#ffb5a7] text-white px-3 py-1.5 rounded-lg text-xs font-bold group-hover:bg-[#ff99c8] shrink-0 ml-2">เปิดโฟลเดอร์</span>
+            `;
+            unitPlanList.appendChild(a);
+        });
+
+        // เปิด Modal ดาวน์โหลด
+        openDownloadModalBtn.addEventListener('click', () => {
+            playPopSound();
+            downloadModal.classList.remove('hidden');
+            downloadModal.classList.add('flex');
+            setTimeout(() => {
+                downloadModal.classList.remove('opacity-0');
+            }, 10);
+        });
+
+        // ปิด Modal ดาวน์โหลด
+        function closeDownloadModal() {
+            downloadModal.classList.add('opacity-0');
+            setTimeout(() => {
+                downloadModal.classList.add('hidden');
+                downloadModal.classList.remove('flex');
+            }, 300);
+        }
+
+        closeDownloadBtn.addEventListener('click', closeDownloadModal);
+        downloadModal.addEventListener('click', (e) => {
+            if(e.target === downloadModal) closeDownloadModal();
+        });
+
+        // จัดการเมื่อกดปุ่มดาวน์โหลดไฟล์ (ใน Modal)
+        document.querySelectorAll('.download-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // ปล่อยให้ลิงก์ทำงานเปิดแท็บใหม่ตามปกติ
+                playPopSound();
+                const filename = e.currentTarget.dataset.filename;
+                toastMessage.textContent = `เปิดโฟลเดอร์แผนการสอนแล้วค่ะ!`;
+                
+                toastNotification.classList.remove('translate-y-20', 'opacity-0');
+                setTimeout(() => {
+                    toastNotification.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            });
+        });
+
+    </script>
+</body>
+</html>
