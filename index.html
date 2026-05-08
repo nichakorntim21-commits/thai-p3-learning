@@ -9,7 +9,6 @@
     <style>
         body {
             font-family: 'Mali', cursive; 
-            /* พื้นหลังสไตล์หน้าจอ Desktop พาสเทล */
             background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
             background-attachment: fixed;
             overflow-x: hidden;
@@ -17,7 +16,6 @@
             padding: 0;
         }
 
-        /* ลายตารางบางๆ บน Desktop */
         .desktop-bg {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -27,7 +25,6 @@
             z-index: -1;
         }
 
-        /* แถบ Menu Bar ด้านบน */
         .menu-bar {
             background-color: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(10px);
@@ -35,7 +32,6 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
-        /* สไตล์หน้าต่าง (Window) */
         .os-window {
             background-color: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(15px);
@@ -72,7 +68,6 @@
         .os-btn-min { background-color: #ffbd2e; }
         .os-btn-max { background-color: #27c93f; }
 
-        /* ไอคอนไฟล์บน Desktop */
         .desktop-file {
             display: flex;
             flex-direction: column;
@@ -115,7 +110,6 @@
             }
         }
 
-        /* Search Widget สไตล์ Spotlight */
         .spotlight-search {
             background: rgba(255,255,255,0.85);
             backdrop-filter: blur(20px);
@@ -130,7 +124,6 @@
             outline: none;
         }
 
-        /* สไตล์ Scrollbar ใน Window */
         .custom-scrollbar::-webkit-scrollbar { width: 8px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 10px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
@@ -140,10 +133,8 @@
 </head>
 <body class="min-h-screen pt-12 pb-20 relative text-gray-800">
 
-    <!-- ลายตาราง Desktop -->
     <div class="desktop-bg"></div>
 
-    <!-- แถบ Menu Bar ด้านบนสุด -->
     <nav class="menu-bar fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 py-1.5 text-sm font-bold text-gray-700">
         <div class="flex items-center gap-4">
             <span class="text-lg cursor-pointer hover:scale-110 transition-transform">🍏</span>
@@ -158,17 +149,22 @@
         </div>
     </nav>
 
-    <!-- Header / Widget ค้นหา -->
-    <header class="container mx-auto px-4 pt-10 pb-6 max-w-3xl relative z-10 flex flex-col items-center">
-        <!-- Spotlight Search Widget -->
+    <header class="container mx-auto px-4 pt-6 pb-4 max-w-3xl relative z-10 flex flex-col items-center">
+        
+        <div class="bg-white/80 backdrop-blur-md px-10 py-4 rounded-3xl shadow-lg border-4 border-white mb-6 text-center transform transition-transform hover:scale-105">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#4361ee] to-[#4cc9f0] drop-shadow-sm relative z-10 py-1">
+                📚 สื่อการสอนวิชาภาษาไทย ป.3 🎨
+            </h1>
+            <p class="text-[#5c6bc0] font-bold mt-1 text-sm md:text-base">รวบรวมสื่อการสอน แผนการสอน และโครงการสอนย่อไว้ในที่เดียว</p>
+        </div>
+
         <div class="spotlight-search w-full p-2 flex items-center gap-3 relative transform transition-all duration-300 hover:shadow-2xl">
             <div class="pl-4 text-2xl">🔍</div>
             <input type="text" id="searchInput" class="search-input w-full bg-transparent text-xl py-3 placeholder-gray-400 font-medium" placeholder="ค้นหาไฟล์สื่อการสอน...">
-            <button id="searchButton" class="bg-gradient-to-r from-[#ffb5a7] to-[#ff99c8] hover:from-[#ff99c8] hover:to-[#ffb5a7] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition-transform transform active:scale-95 whitespace-nowrap mr-2">
+            <button id="searchButton" class="bg-gradient-to-r from-[#4361ee] to-[#4cc9f0] hover:from-[#3a56d4] hover:to-[#43b4d6] text-white font-bold py-2.5 px-6 rounded-xl shadow-md transition-transform transform active:scale-95 whitespace-nowrap mr-2">
                 ค้นหา
             </button>
             
-            <!-- แก๊งเด็กนักเรียนแอบอยู่บนช่องค้นหา -->
             <div class="absolute -top-[52px] left-10 w-28 h-16 z-0 drop-shadow-sm pointer-events-none">
                 <svg viewBox="0 0 100 60" class="w-full h-full">
                     <path d="M15,60 C15,35 45,35 45,60 Z" fill="#a0c4ff"/>
@@ -189,26 +185,21 @@
             </div>
         </div>
         
-        <!-- ปุ่มเปิดป๊อปอัป โหลดเอกสาร/แผนการสอน -->
-        <div class="mt-6 flex gap-3 relative z-20">
-            <button id="openDownloadModalBtn" class="bg-white/80 backdrop-blur-sm hover:bg-white text-gray-800 font-bold py-2.5 px-6 rounded-full shadow-lg transition-transform transform hover:-translate-y-1 flex items-center gap-2 border border-white/50">
+        <div class="mt-4 flex gap-3 relative z-20">
+            <button id="openDownloadModalBtn" class="bg-white/80 backdrop-blur-sm hover:bg-white text-[#4361ee] font-bold py-2 px-6 rounded-full shadow-lg transition-transform transform hover:-translate-y-1 flex items-center gap-2 border border-white/50">
                 <span class="text-xl">🗂️</span> โหลดเอกสาร / แผนการสอน
             </button>
         </div>
     </header>
 
-    <!-- ปรับ Layout ให้มี 2 ฝั่ง: หน้าต่างโปรแกรม (ซ้าย) และ โน้ตแผนการสอน (ขวา) -->
     <div class="container mx-auto px-4 md:px-6 max-w-[1200px] relative z-10 flex flex-col md:flex-row gap-6 items-start pb-10">
         
-        <!-- ฝั่งซ้าย: พื้นที่แสดงหน้าต่าง (Windows) สำหรับแต่ละหน่วย -->
         <main class="w-full md:w-2/3 lg:w-3/4" id="desktopContainer">
             <!-- โฟลเดอร์/หน้าต่าง จะถูกสร้างด้วย JavaScript -->
         </main>
 
-        <!-- ฝั่งขวา: วิดเจ็ตโน้ตแผนการสอน (Sticky Note App) -->
-        <aside class="w-full md:w-1/3 lg:w-1/4 sticky top-16 z-20">
+        <aside class="w-full md:w-1/3 lg:w-1/4 sticky top-12 z-20">
             
-            <!-- ภาพครูนั่งทำงาน (ตกแต่ง) -->
             <div class="flex justify-center mb-[-15px] relative z-20">
                 <svg width="120" height="95" viewBox="0 0 150 120" class="drop-shadow-lg transform hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="playPopSound()">
                     <rect x="55" y="60" width="40" height="50" fill="#ff99c8" rx="5"/>
@@ -230,10 +221,8 @@
                 </svg>
             </div>
 
-            <!-- วิดเจ็ต Sticky Note -->
             <div class="bg-[#fff9c4] rounded-br-3xl rounded-tl-md rounded-tr-md rounded-bl-md shadow-[5px_5px_15px_rgba(0,0,0,0.15)] relative border border-[#f4d03f]/50 overflow-hidden">
                 
-                <!-- แถบ Title bar ของ Sticky Note -->
                 <div class="bg-[#fbc02d] px-3 py-2 flex items-center justify-between cursor-move">
                     <span class="text-yellow-900 font-bold text-sm">📝 แผนการสอน (Sticky Note)</span>
                     <div class="os-buttons">
@@ -242,7 +231,6 @@
                 </div>
 
                 <div class="p-5 pt-3">
-                    <!-- ส่วนหัวของโน้ต -->
                     <div class="border-b-2 border-dashed border-[#f4a261]/50 pb-2 mb-3">
                         <h3 id="planWeekTitle" class="text-[1.2rem] font-bold text-[#d00000] text-center leading-tight">
                             สัปดาห์ที่ 1
@@ -252,12 +240,10 @@
                         </p>
                     </div>
                     
-                    <!-- กล่องข้อความแผนการสอนรายวัน -->
                     <ul id="dailyPlanContainer" class="space-y-3 text-gray-800 text-[0.95rem] min-h-[200px] max-h-[45vh] overflow-y-auto custom-scrollbar pr-2">
-                        <!-- ข้อมูลรายวันจะถูกแทรกตรงนี้ -->
+                        <!-- ข้อมูลรายวันจะถูกแทรกตรงนี้ด้วย JavaScript -->
                     </ul>
 
-                    <!-- ปุ่มเลื่อนสัปดาห์ ถัดไป/ก่อนหน้า -->
                     <div class="flex justify-between items-center mt-4 pt-3 border-t border-[#f4a261]/30">
                         <button id="prevWeekBtn" class="bg-[#f4a261] hover:bg-[#e76f51] text-white text-sm font-bold py-1 px-2.5 rounded shadow transition-colors">
                             ◀ ก่อนหน้า
@@ -268,22 +254,19 @@
                         </button>
                     </div>
 
-                    <!-- ปุ่มดูโครงการสอนทั้งหมดตรงนี้ -->
                     <button id="openFullPlanBtn" class="w-full mt-4 bg-white/60 hover:bg-white text-[#d00000] font-bold py-2 px-4 rounded-lg shadow-sm border border-[#f4a261]/50 transition-colors flex items-center justify-center gap-2 text-sm">
                         <span>📋</span> ดูโครงการสอนย่อทั้งหมด
                     </button>
                 </div>
                 
-                <!-- พับมุมกระดาษด้านล่างขวา -->
                 <div class="absolute bottom-0 right-0 w-8 h-8 bg-gradient-to-tl from-[#e6c13d] to-transparent rounded-tl-lg shadow-[-2px_-2px_2px_rgba(0,0,0,0.05)] pointer-events-none"></div>
             </div>
         </aside>
     </div>
 
-    <!-- Modal โครงการสอนย่อทั้งหมด (ซ่อนไว้เป็นค่าเริ่มต้น) -->
+    <!-- Modal โครงการสอนย่อทั้งหมด -->
     <div id="fullPlanModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0">
         <div class="os-window w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col m-0" id="fullPlanModalContent">
-            <!-- Header Window -->
             <div class="os-titlebar flex justify-between">
                 <div class="os-buttons">
                     <button id="closeFullPlanBtn" class="os-btn os-btn-close hover:brightness-90 transition-all cursor-pointer flex justify-center items-center group"></button>
@@ -291,19 +274,17 @@
                     <div class="os-btn os-btn-max"></div>
                 </div>
                 <div class="font-bold text-gray-700 text-sm ml-4">โครงการสอนย่อ เทอม 1/2569</div>
-                <div class="w-12"></div> <!-- Spacer for centering -->
+                <div class="w-12"></div>
             </div>
-            <!-- Body -->
             <div class="p-6 overflow-y-auto custom-scrollbar bg-[#f8f9fa] flex-1" id="fullPlanListContainer">
                 <!-- ข้อมูลถูกแทรกตรงนี้ -->
             </div>
         </div>
     </div>
 
-    <!-- Modal ดาวน์โหลดเอกสาร (เพิ่มใหม่) -->
+    <!-- Modal ดาวน์โหลดเอกสาร -->
     <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-md transition-opacity duration-300 opacity-0">
         <div class="os-window w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col m-0" id="downloadModalContent">
-            <!-- Header Window -->
             <div class="os-titlebar flex justify-between">
                 <div class="os-buttons">
                     <button id="closeDownloadBtn" class="os-btn os-btn-close hover:brightness-90 transition-all cursor-pointer flex justify-center items-center group"></button>
@@ -313,13 +294,10 @@
                 <div class="font-bold text-gray-700 text-sm ml-4">🗂️ ดาวน์โหลดเอกสารสำหรับคุณครู</div>
                 <div class="w-12"></div>
             </div>
-            <!-- Body -->
             <div class="p-6 overflow-y-auto custom-scrollbar bg-[#f8f9fa] flex-1">
-                <!-- โครงการสอนย่อ -->
                 <div class="mb-6">
                     <h3 class="font-bold text-lg text-gray-800 mb-3 border-b-2 border-[#ffb5a7] pb-1 inline-block">📋 โครงการสอนย่อ</h3>
                     <div class="grid grid-cols-1 gap-3">
-                        <!-- ลิงก์ตรงนี้ถูกอัปเดตเป็นลิงก์ Google Drive ของคุณครูแล้ว -->
                         <a href="https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" target="_blank" class="download-link bg-white p-3 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between hover:shadow-md transition-all group" data-filename="โครงการสอนย่อ ป.3 เทอม 1 ปี 2569">
                             <div class="flex items-center gap-3">
                                 <span class="text-3xl drop-shadow-sm">📄</span>
@@ -333,7 +311,6 @@
                     </div>
                 </div>
 
-                <!-- แผนการสอนรายหน่วย -->
                 <div>
                     <h3 class="font-bold text-lg text-gray-800 mb-3 border-b-2 border-[#a0c4ff] pb-1 inline-block">📁 แผนการสอนหน่วยการเรียนรู้</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="unitPlanList">
@@ -344,9 +321,9 @@
         </div>
     </div>
 
-    <!-- Toast Notification (เด้งเตือนเมื่อกดดาวน์โหลด) -->
+    <!-- Toast Notification -->
     <div id="toastNotification" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-md border border-gray-200 text-gray-800 px-6 py-3 rounded-full shadow-2xl z-50 flex items-center gap-3 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none font-bold">
-        ✅ <span id="toastMessage">เปิดลิงก์โครงการสอนย่อแล้วค่ะ!</span>
+        ✅ <span id="toastMessage">เปิดลิงก์แล้วค่ะ!</span>
     </div>
 
     <script>
@@ -536,15 +513,11 @@
             a.innerHTML = `
                 <div class="relative w-16 h-20 mb-1 transition-transform duration-200 group-hover:scale-110">
                     <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-md">
-                        <!-- ตัวไฟล์ -->
                         <path d="M10,10 L65,10 L90,35 L90,110 C90,115 85,120 80,120 L20,120 C15,120 10,115 10,110 Z" fill="${book.color}" stroke="rgba(0,0,0,0.1)" stroke-width="2"/>
-                        <!-- รอยพับมุมกระดาษ -->
                         <path d="M65,10 L65,35 C65,38 67,40 70,40 L90,35 Z" fill="rgba(255,255,255,0.6)" />
-                        <!-- ลายเส้นบนเอกสาร -->
                         <rect x="25" y="55" width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
                         <rect x="25" y="70" width="40" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
                         <rect x="25" y="85" width="30" height="5" rx="2.5" fill="rgba(255,255,255,0.8)" />
-                        <!-- คลิปหนีบกระดาษน่ารักๆ (บางไฟล์มี) -->
                         ${Math.random() > 0.5 ? `<path d="M40,5 L40,25 C40,28 44,28 44,25 L44,8 C44,3 52,3 52,10 L52,30 C52,40 32,40 32,30 L32,15" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>` : ''}
                     </svg>
                 </div>
@@ -563,14 +536,11 @@
                 if (unit.books.length === 0) return; 
                 hasResults = true;
 
-                // สร้างหน้าต่าง OS Window
                 const windowContainer = document.createElement('div');
                 windowContainer.className = 'os-window';
-                // เรียงลำดับการเด้งขึ้นมา
                 windowContainer.style.animationDelay = `${animationDelay}s`;
                 animationDelay += 0.1;
 
-                // Title bar ของหน้าต่าง
                 const titleBar = document.createElement('div');
                 titleBar.className = 'os-titlebar';
                 titleBar.innerHTML = `
@@ -585,7 +555,6 @@
                 `;
                 windowContainer.appendChild(titleBar);
 
-                // พื้นที่วางไฟล์ (Grid)
                 const contentArea = document.createElement('div');
                 contentArea.className = 'p-5 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-4 justify-items-center bg-white/40';
 
@@ -629,194 +598,194 @@
         });
 
 
-        // --- ระบบแผนการสอนรายสัปดาห์ ---
+        // --- ระบบแผนการสอนรายสัปดาห์ (อัปเดตลิงก์สอนรายวัน) ---
         const weeklyPlans = [
             {
                 week: 1, dateRange: "18-22 พ.ค. 69", startDate: new Date("2026-05-18"), endDate: new Date("2026-05-22"),
                 days: [
-                    { day: "วันจันทร์", topics: ["พยางค์ และคำ (หน่วยที่ 1)"] },
-                    { day: "วันอังคาร", topics: ["พยางค์ และคำ (ทำแบบฝึกหัด)"] },
-                    { day: "วันพุธ", topics: ["การอ่านสะกดคำ (สระเดี่ยว/ประสม)"] },
-                    { day: "วันพฤหัสบดี", topics: ["การอ่านสะกดคำ (สระเปลี่ยนรูป)"] },
-                    { day: "วันศุกร์", topics: ["อ่านภาษาพาทีเรื่อง ปฏิบัติการสายลับจิ๋ว"] }
+                    { day: "วันจันทร์", topics: ["พยางค์ และคำ (หน่วยที่ 1)"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
+                    { day: "วันอังคาร", topics: ["พยางค์ และคำ (ทำแบบฝึกหัด)"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
+                    { day: "วันพุธ", topics: ["การอ่านสะกดคำ (สระเดี่ยว/ประสม)"], teachingUrl: "https://canva.link/biljo0vxm51hxfg" },
+                    { day: "วันพฤหัสบดี", topics: ["การอ่านสะกดคำ (สระเปลี่ยนรูป)"], teachingUrl: "https://canva.link/biljo0vxm51hxfg" },
+                    { day: "วันศุกร์", topics: ["อ่านภาษาพาทีเรื่อง ปฏิบัติการสายลับจิ๋ว"], teachingUrl: "https://canva.link/ay40iz3u8gidm81" }
                 ]
             },
             {
                 week: 2, dateRange: "25-29 พ.ค. 69", startDate: new Date("2026-05-25"), endDate: new Date("2026-05-29"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การอ่านเป็นคำ"] },
-                    { day: "วันอังคาร", topics: ["อ่านภาษาพาทีเรื่อง แต่เด็กซื่อไว้"] },
-                    { day: "วันพุธ", topics: ["สรุปข้อคิด แต่เด็กซื่อไว้"] },
-                    { day: "วันพฤหัสบดี", topics: ["คัดลายมือ"] },
-                    { day: "วันศุกร์", topics: ["ฝึกทักษะและทบทวนคัดลายมือ"] }
+                    { day: "วันจันทร์", topics: ["การอ่านเป็นคำ"], teachingUrl: "https://canva.link/jval2b9k73phovt" },
+                    { day: "วันอังคาร", topics: ["อ่านภาษาพาทีเรื่อง แต่เด็กซื่อไว้"], teachingUrl: "https://canva.link/pcoobhvvuyp432h" },
+                    { day: "วันพุธ", topics: ["สรุปข้อคิด แต่เด็กซื่อไว้"], teachingUrl: "https://canva.link/pcoobhvvuyp432h" },
+                    { day: "วันพฤหัสบดี", topics: ["คัดลายมือ"], teachingUrl: "https://canva.link/2hk3sli3wvibcxj" },
+                    { day: "วันศุกร์", topics: ["ฝึกทักษะและทบทวนคัดลายมือ"], teachingUrl: "https://canva.link/2hk3sli3wvibcxj" }
                 ]
             },
             {
                 week: 3, dateRange: "2-5 มิ.ย. 69", startDate: new Date("2026-06-02"), endDate: new Date("2026-06-05"),
                 days: [
-                    { day: "วันอังคาร", topics: ["ชิ้นงาน หน่วย 1 เขียนสะกดคำ"] },
-                    { day: "วันพุธ", topics: ["ทดสอบท้ายหน่วย 1"] },
-                    { day: "วันพฤหัสบดี", topics: ["อ่านวรรณคดีลำนำ: แม่ไก่อยู่ในตะกร้า"] },
-                    { day: "วันศุกร์", topics: ["สรุปความรู้ แม่ไก่อยู่ในตะกร้า"] }
+                    { day: "วันอังคาร", topics: ["ชิ้นงาน หน่วย 1 เขียนสะกดคำ"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
+                    { day: "วันพุธ", topics: ["ทดสอบท้ายหน่วย 1"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
+                    { day: "วันพฤหัสบดี", topics: ["อ่านวรรณคดีลำนำ: แม่ไก่อยู่ในตะกร้า"], teachingUrl: "https://canva.link/nzecu0tr0fz72x9" },
+                    { day: "วันศุกร์", topics: ["สรุปความรู้ แม่ไก่อยู่ในตะกร้า"], teachingUrl: "https://canva.link/nzecu0tr0fz72x9" }
                 ]
             },
             {
                 week: 4, dateRange: "8-12 มิ.ย. 69", startDate: new Date("2026-06-08"), endDate: new Date("2026-06-12"),
                 days: [
-                    { day: "วันจันทร์", topics: ["มาตรา ก กา รู้ว่าไม่มีตัวสะกด"] },
-                    { day: "วันอังคาร", topics: ["มาตราตัวสะกดแม่ กง กม"] },
-                    { day: "วันพุธ", topics: ["มาตราตัวสะกดแม่ เกย เกอว"] },
-                    { day: "วันพฤหัสบดี", topics: ["การปฏิบัติตนในการอ่าน"] },
-                    { day: "วันศุกร์", topics: ["ทบทวนมาตราตัวสะกด"] }
+                    { day: "วันจันทร์", topics: ["มาตรา ก กา รู้ว่าไม่มีตัวสะกด"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
+                    { day: "วันอังคาร", topics: ["มาตราตัวสะกดแม่ กง กม"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" },
+                    { day: "วันพุธ", topics: ["มาตราตัวสะกดแม่ เกย เกอว"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" },
+                    { day: "วันพฤหัสบดี", topics: ["การปฏิบัติตนในการอ่าน"], teachingUrl: "https://canva.link/x9k03mmsjtjxks0" },
+                    { day: "วันศุกร์", topics: ["ทบทวนมาตราตัวสะกด"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" }
                 ]
             },
             {
                 week: 5, dateRange: "15-19 มิ.ย. 69", startDate: new Date("2026-06-15"), endDate: new Date("2026-06-19"),
                 days: [
-                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: ทำดีอย่าหวั่นไหว"] },
-                    { day: "วันอังคาร", topics: ["การหาข้อคิดจากการอ่าน"] },
-                    { day: "วันพุธ", topics: ["การเขียนบรรยาย (วันสุนทรภู่)"] },
-                    { day: "วันพฤหัสบดี", topics: ["กิจกรรมวันสุนทรภู่"] },
-                    { day: "วันศุกร์", topics: ["ทบทวนและตรวจชิ้นงาน"] }
+                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: ทำดีอย่าหวั่นไหว"], teachingUrl: "https://canva.link/msu9dycivya1qpo" },
+                    { day: "วันอังคาร", topics: ["การหาข้อคิดจากการอ่าน"], teachingUrl: "https://canva.link/xtae9j2j2jfepk4" },
+                    { day: "วันพุธ", topics: ["การเขียนบรรยาย (วันสุนทรภู่)"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
+                    { day: "วันพฤหัสบดี", topics: ["กิจกรรมวันสุนทรภู่"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
+                    { day: "วันศุกร์", topics: ["ทบทวนและตรวจชิ้นงาน"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" }
                 ]
             },
             {
                 week: 6, dateRange: "22-26 มิ.ย. 69", startDate: new Date("2026-06-22"), endDate: new Date("2026-06-26"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การตั้งคำถามจากการอ่าน"] },
-                    { day: "วันอังคาร", topics: ["การตอบคำถามจากการอ่าน"] },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 2 (มาตรา ก กา / ตรงมาตรา)"] },
-                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 2"] },
-                    { day: "วันศุกร์", topics: ["อ่านภาษาพาที: ป่านี้มีคุณ"] }
+                    { day: "วันจันทร์", topics: ["การตั้งคำถามจากการอ่าน"], teachingUrl: "https://canva.link/jqwfjvpg6yfxwei" },
+                    { day: "วันอังคาร", topics: ["การตอบคำถามจากการอ่าน"], teachingUrl: "https://canva.link/jqwfjvpg6yfxwei" },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 2 (มาตรา ก กา / ตรงมาตรา)"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
+                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 2"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
+                    { day: "วันศุกร์", topics: ["อ่านภาษาพาที: ป่านี้มีคุณ"], teachingUrl: "https://canva.link/xizxqv768lrbb74" }
                 ]
             },
             {
                 week: 7, dateRange: "29 มิ.ย.-3 ก.ค. 69", startDate: new Date("2026-06-29"), endDate: new Date("2026-07-03"),
                 days: [
-                    { day: "วันจันทร์", topics: ["มาตราตัวสะกด กก กด"] },
-                    { day: "วันอังคาร", topics: ["มาตราตัวสะกด กน กบ"] },
-                    { day: "วันพุธ", topics: ["อ่านภาษาพาที: อาหารดี ชีวีมีสุข"] },
-                    { day: "วันพฤหัสบดี", topics: ["สนุกกับการผันอักษร (อักษรกลาง/สูง)"] },
-                    { day: "วันศุกร์", topics: ["สนุกกับการผันอักษร (อักษรต่ำ)"] }
+                    { day: "วันจันทร์", topics: ["มาตราตัวสะกด กก กด"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
+                    { day: "วันอังคาร", topics: ["มาตราตัวสะกด กน กบ"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
+                    { day: "วันพุธ", topics: ["อ่านภาษาพาที: อาหารดี ชีวีมีสุข"], teachingUrl: "https://canva.link/ld14zi3vblfptjb" },
+                    { day: "วันพฤหัสบดี", topics: ["สนุกกับการผันอักษร (อักษรกลาง/สูง)"], teachingUrl: "https://canva.link/j4s3ww08bo8umdw" },
+                    { day: "วันศุกร์", topics: ["สนุกกับการผันอักษร (อักษรต่ำ)"], teachingUrl: "https://canva.link/j4s3ww08bo8umdw" }
                 ]
             },
             {
                 week: 8, dateRange: "6-10 ก.ค. 69", startDate: new Date("2026-07-06"), endDate: new Date("2026-07-10"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การพูดสื่อสาร (พูดในโอกาสต่างๆ)"] },
-                    { day: "วันอังคาร", topics: ["การอ่านในใจเรื่องพระคุณแม่"] },
-                    { day: "วันพุธ", topics: ["สรุปข้อคิดและทำแบบฝึกหัด"] },
-                    { day: "วันพฤหัสบดี", topics: ["ชิ้นงาน หน่วย 3 (เขียนคำตัวสะกดไม่ตรงมาตรา)"] },
-                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 3"] }
+                    { day: "วันจันทร์", topics: ["การพูดสื่อสาร (พูดในโอกาสต่างๆ)"], teachingUrl: "https://canva.link/8oh4abtdh23p11s" },
+                    { day: "วันอังคาร", topics: ["การอ่านในใจเรื่องพระคุณแม่"], teachingUrl: "https://canva.link/l4gwk7kxak3aghi" },
+                    { day: "วันพุธ", topics: ["สรุปข้อคิดและทำแบบฝึกหัด"], teachingUrl: "https://canva.link/l4gwk7kxak3aghi" },
+                    { day: "วันพฤหัสบดี", topics: ["ชิ้นงาน หน่วย 3 (เขียนคำตัวสะกดไม่ตรงมาตรา)"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
+                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 3"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" }
                 ]
             },
             {
                 week: 9, dateRange: "13-17 ก.ค. 69", startDate: new Date("2026-07-13"), endDate: new Date("2026-07-17"),
                 days: [
-                    { day: "จันทร์-พฤหัส", topics: ["ทบทวนเนื้อหาสอบกลางภาค"] },
-                    { day: "ศุกร์ (17 ก.ค.)", topics: ["สอบกลางภาค 1/2569"] }
+                    { day: "จันทร์-พฤหัส", topics: ["ทบทวนเนื้อหาสอบกลางภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "ศุกร์ (17 ก.ค.)", topics: ["สอบกลางภาค 1/2569"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
                 week: 10, dateRange: "20-24 ก.ค. 69", startDate: new Date("2026-07-20"), endDate: new Date("2026-07-24"),
                 days: [
-                    { day: "จันทร์ (20 ก.ค.)", topics: ["สอบกลางภาค 1/2569 (ต่อ)"] },
-                    { day: "อังคาร-ศุกร์", topics: ["แจ้งผลสอบ / ทบทวนเพิ่มเติม"] }
+                    { day: "จันทร์ (20 ก.ค.)", topics: ["สอบกลางภาค 1/2569 (ต่อ)"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "อังคาร-ศุกร์", topics: ["แจ้งผลสอบ / ทบทวนเพิ่มเติม"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
                 week: 11, dateRange: "27, 31 ก.ค. 69", startDate: new Date("2026-07-27"), endDate: new Date("2026-07-31"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ควบกล้ำ พาเพลิน"] },
-                    { day: "วันศุกร์", topics: ["อักษรนำ พาสนุก"] }
+                    { day: "วันจันทร์", topics: ["ควบกล้ำ พาเพลิน"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
+                    { day: "วันศุกร์", topics: ["อักษรนำ พาสนุก"], teachingUrl: "https://canva.link/c63dr5po0tljqy6" }
                 ]
             },
             {
                 week: 12, dateRange: "3-7 ส.ค. 69", startDate: new Date("2026-08-03"), endDate: new Date("2026-08-07"),
                 days: [
-                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: พลังงานคือชีวิต"] },
-                    { day: "วันอังคาร", topics: ["สรุปใจความสำคัญ พลังงานคือชีวิต"] },
-                    { day: "วันพุธ", topics: ["การเขียนเรื่องตามจินตนาการ"] },
-                    { day: "วันพฤหัสบดี", topics: ["ฝึกเขียนเรื่องตามจินตนาการ"] },
-                    { day: "วันศุกร์", topics: ["นำเสนอผลงานเขียน"] }
+                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: พลังงานคือชีวิต"], teachingUrl: "https://canva.link/1tiqyr04fgpecyo" },
+                    { day: "วันอังคาร", topics: ["สรุปใจความสำคัญ พลังงานคือชีวิต"], teachingUrl: "https://canva.link/1tiqyr04fgpecyo" },
+                    { day: "วันพุธ", topics: ["การเขียนเรื่องตามจินตนาการ"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" },
+                    { day: "วันพฤหัสบดี", topics: ["ฝึกเขียนเรื่องตามจินตนาการ"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" },
+                    { day: "วันศุกร์", topics: ["นำเสนอผลงานเขียน"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" }
                 ]
             },
             {
                 week: 13, dateRange: "10-14 ส.ค. 69", startDate: new Date("2026-08-10"), endDate: new Date("2026-08-14"),
                 days: [
-                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: เด็กเอ๋ยเด็กน้อย"] },
-                    { day: "วันพุธ", topics: ["วิเคราะห์คุณค่า เด็กเอ๋ยเด็กน้อย"] },
-                    { day: "วันพฤหัสบดี", topics: ["บทอาขยาน (เด็กเอ๋ยเด็กน้อย)"] },
-                    { day: "วันศุกร์", topics: ["บทอาขยาน (วิชาหนาเจ้า)"] }
+                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: เด็กเอ๋ยเด็กน้อย"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
+                    { day: "วันพุธ", topics: ["วิเคราะห์คุณค่า เด็กเอ๋ยเด็กน้อย"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
+                    { day: "วันพฤหัสบดี", topics: ["บทอาขยาน (เด็กเอ๋ยเด็กน้อย)"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
+                    { day: "วันศุกร์", topics: ["บทอาขยาน (วิชาหนาเจ้า)"], teachingUrl: "https://canva.link/rjgekirs22rxumv" }
                 ]
             },
             {
                 week: 14, dateRange: "17-21 ส.ค. 69", startDate: new Date("2026-08-17"), endDate: new Date("2026-08-21"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การเขียนบรรยาย"] },
-                    { day: "วันอังคาร", topics: ["ฝึกฝนการเขียนบรรยาย"] },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 4 ค้นหาคำควบกล้ำ"] },
-                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 4"] },
-                    { day: "วันศุกร์", topics: ["เฉลยและทบทวนเนื้อหา"] }
+                    { day: "วันจันทร์", topics: ["การเขียนบรรยาย"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
+                    { day: "วันอังคาร", topics: ["ฝึกฝนการเขียนบรรยาย"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 4 ค้นหาคำควบกล้ำ"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
+                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 4"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
+                    { day: "วันศุกร์", topics: ["เฉลยและทบทวนเนื้อหา"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" }
                 ]
             },
             {
                 week: 15, dateRange: "24-28 ส.ค. 69", startDate: new Date("2026-08-24"), endDate: new Date("2026-08-28"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ชนิดของคำจำขึ้นใจ (คำนาม)"] },
-                    { day: "วันอังคาร", topics: ["ชนิดของคำจำขึ้นใจ (คำสรรพนาม)"] },
-                    { day: "วันพุธ", topics: ["ชนิดของคำจำขึ้นใจ (คำกริยา)"] },
-                    { day: "วันพฤหัสบดี", topics: ["อ่านภาษาพาที: ส่งข่าวเล่าเรื่อง"] },
-                    { day: "วันศุกร์", topics: ["สรุปความรู้เรื่องชนิดของคำ"] }
+                    { day: "วันจันทร์", topics: ["ชนิดของคำจำขึ้นใจ (คำนาม)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
+                    { day: "วันอังคาร", topics: ["ชนิดของคำจำขึ้นใจ (คำสรรพนาม)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
+                    { day: "วันพุธ", topics: ["ชนิดของคำจำขึ้นใจ (คำกริยา)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
+                    { day: "วันพฤหัสบดี", topics: ["อ่านภาษาพาที: ส่งข่าวเล่าเรื่อง"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
+                    { day: "วันศุกร์", topics: ["สรุปความรู้เรื่องชนิดของคำ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" }
                 ]
             },
             {
                 week: 16, dateRange: "31 ส.ค.-4 ก.ย. 69", startDate: new Date("2026-08-31"), endDate: new Date("2026-09-04"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การเขียนจดหมายลาครู (ลาป่วย)"] },
-                    { day: "วันอังคาร", topics: ["การเขียนจดหมายลาครู (ลากิจ)"] },
-                    { day: "วันพุธ", topics: ["ประโยคบอกเล่า และ ปฏิเสธ"] },
-                    { day: "วันพฤหัสบดี", topics: ["ประโยคคำสั่ง และ ขอร้อง"] },
-                    { day: "วันศุกร์", topics: ["ฝึกแต่งประโยคชนิดต่างๆ"] }
+                    { day: "วันจันทร์", topics: ["การเขียนจดหมายลาครู (ลาป่วย)"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
+                    { day: "วันอังคาร", topics: ["การเขียนจดหมายลาครู (ลากิจ)"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
+                    { day: "วันพุธ", topics: ["ประโยคบอกเล่า และ ปฏิเสธ"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" },
+                    { day: "วันพฤหัสบดี", topics: ["ประโยคคำสั่ง และ ขอร้อง"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" },
+                    { day: "วันศุกร์", topics: ["ฝึกแต่งประโยคชนิดต่างๆ"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" }
                 ]
             },
             {
                 week: 17, dateRange: "7-11 ก.ย. 69", startDate: new Date("2026-09-07"), endDate: new Date("2026-09-11"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ปริศนาคำทาย (ที่มา)"] },
-                    { day: "วันอังคาร", topics: ["กิจกรรมทายปริศนาคำทาย"] },
-                    { day: "วันพุธ", topics: ["เพลงพื้นบ้าน (ความรู้เบื้องต้น)"] },
-                    { day: "วันพฤหัสบดี", topics: ["ตัวอย่างเพลงพื้นบ้าน"] },
-                    { day: "วันศุกร์", topics: ["กิจกรรมร้องเพลงพื้นบ้าน"] }
+                    { day: "วันจันทร์", topics: ["ปริศนาคำทาย (ที่มา)"], teachingUrl: "https://canva.link/543eeqklvn7twaj" },
+                    { day: "วันอังคาร", topics: ["กิจกรรมทายปริศนาคำทาย"], teachingUrl: "https://canva.link/543eeqklvn7twaj" },
+                    { day: "วันพุธ", topics: ["เพลงพื้นบ้าน (ความรู้เบื้องต้น)"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" },
+                    { day: "วันพฤหัสบดี", topics: ["ตัวอย่างเพลงพื้นบ้าน"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" },
+                    { day: "วันศุกร์", topics: ["กิจกรรมร้องเพลงพื้นบ้าน"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" }
                 ]
             },
             {
                 week: 18, dateRange: "14-18 ก.ย. 69", startDate: new Date("2026-09-14"), endDate: new Date("2026-09-18"),
                 days: [
-                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: ลูกแกะของซาฟียะห์"] },
-                    { day: "วันอังคาร", topics: ["วิเคราะห์ข้อคิดจากเรื่อง"] },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 5 แยกชนิดของคำ"] },
-                    { day: "วันพฤหัสบดี", topics: ["ทบทวนความรู้ก่อนสอบ"] },
-                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 5"] }
+                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: ลูกแกะของซาฟียะห์"], teachingUrl: "https://canva.link/0ije2fabg050vlr" },
+                    { day: "วันอังคาร", topics: ["วิเคราะห์ข้อคิดจากเรื่อง"], teachingUrl: "https://canva.link/0ije2fabg050vlr" },
+                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 5 แยกชนิดของคำ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
+                    { day: "วันพฤหัสบดี", topics: ["ทบทวนความรู้ก่อนสอบ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
+                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 5"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" }
                 ]
             },
             {
                 week: 19, dateRange: "21-25 ก.ย. 69", startDate: new Date("2026-09-21"), endDate: new Date("2026-09-25"),
                 days: [
-                    { day: "ตลอดสัปดาห์", topics: ["ทบทวนเนื้อหาเตรียมสอบปลายภาค"] }
+                    { day: "ตลอดสัปดาห์", topics: ["ทบทวนเนื้อหาเตรียมสอบปลายภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
                 week: 20, dateRange: "28 ก.ย.-2 ต.ค. 69", startDate: new Date("2026-09-28"), endDate: new Date("2026-10-02"),
                 days: [
-                    { day: "28-30 ก.ย.", topics: ["สอบปลายภาค 1/2569"] },
-                    { day: "1-2 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 1"] }
+                    { day: "28-30 ก.ย.", topics: ["สอบปลายภาค 1/2569"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "1-2 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 1"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
                 week: 21, dateRange: "5-9 ต.ค. 69", startDate: new Date("2026-10-05"), endDate: new Date("2026-10-09"),
                 days: [
-                    { day: "5-9 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 2 / ปิดภาคเรียน"] }
+                    { day: "5-9 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 2 / ปิดภาคเรียน"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             }
         ];
@@ -853,12 +822,28 @@
                 icon.innerHTML = "📌";
                 
                 const contentDiv = document.createElement('div');
+                contentDiv.className = "flex-1 w-full"; 
+                
+                // สร้างบรรทัดของชื่อวัน และปุ่มเริ่มสอน
                 const dayTitle = document.createElement('div');
-                dayTitle.className = "font-bold text-[#d00000] text-sm mb-0.5";
-                dayTitle.textContent = dayInfo.day;
+                dayTitle.className = "font-bold text-[#d00000] text-sm mb-0.5 flex justify-between items-start gap-2";
+                
+                const dayNameSpan = document.createElement('span');
+                dayNameSpan.textContent = dayInfo.day;
+                
+                // แก้ไขลิงก์ของปุ่มให้ใช้ teachingUrl ที่กำหนดไว้ในแต่ละวัน
+                const startTeachingBtn = document.createElement('a');
+                startTeachingBtn.href = dayInfo.teachingUrl;
+                startTeachingBtn.target = "_blank";
+                startTeachingBtn.className = "bg-gradient-to-r from-[#4cc9f0] to-[#4361ee] hover:from-[#3a56d4] hover:to-[#43b4d6] text-white text-[0.7rem] px-2 py-0.5 rounded shadow-sm hover:shadow transition-transform hover:-translate-y-0.5 flex items-center gap-1 font-bold whitespace-nowrap";
+                startTeachingBtn.innerHTML = "🚀 คลิกเพื่อเริ่มสอน";
+                startTeachingBtn.addEventListener('click', playPopSound);
+
+                dayTitle.appendChild(dayNameSpan);
+                dayTitle.appendChild(startTeachingBtn);
                 
                 const topicsUl = document.createElement('ul');
-                topicsUl.className = "text-sm text-gray-700 leading-snug space-y-1";
+                topicsUl.className = "text-sm text-gray-700 leading-snug space-y-1 mt-1";
                 dayInfo.topics.forEach(topic => {
                     const topicLi = document.createElement('li');
                     topicLi.textContent = `- ${topic}`;
