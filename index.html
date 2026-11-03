@@ -273,7 +273,7 @@
                     <div class="os-btn os-btn-min"></div>
                     <div class="os-btn os-btn-max"></div>
                 </div>
-                <div class="font-bold text-gray-700 text-sm ml-4">โครงการสอนย่อ เทอม 1/2569</div>
+                <div class="font-bold text-gray-700 text-sm ml-4">โครงการสอนย่อ เทอม 2/2569</div>
                 <div class="w-12"></div>
             </div>
             <div class="p-6 overflow-y-auto custom-scrollbar bg-[#f8f9fa] flex-1" id="fullPlanListContainer">
@@ -298,11 +298,11 @@
                 <div class="mb-6">
                     <h3 class="font-bold text-lg text-gray-800 mb-3 border-b-2 border-[#ffb5a7] pb-1 inline-block">📋 โครงการสอนย่อ</h3>
                     <div class="grid grid-cols-1 gap-3">
-                        <a href="https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" target="_blank" class="download-link bg-white p-3 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between hover:shadow-md transition-all group" data-filename="โครงการสอนย่อ ป.3 เทอม 1 ปี 2569">
+                        <a href="https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" target="_blank" class="download-link bg-white p-3 rounded-xl shadow-sm border border-gray-200 flex items-center justify-between hover:shadow-md transition-all group" data-filename="โครงการสอนย่อ ป.3 เทอม 2 ปี 2569">
                             <div class="flex items-center gap-3">
                                 <span class="text-3xl drop-shadow-sm">📄</span>
                                 <div>
-                                    <div class="font-bold text-gray-700 group-hover:text-[#d00000] transition-colors">โครงการสอนย่อ ป.3 เทอม 1 ปี 2569</div>
+                                    <div class="font-bold text-gray-700 group-hover:text-[#d00000] transition-colors">โครงการสอนย่อ ป.3 เทอม 2 ปี 2569</div>
                                     <div class="text-xs text-gray-500">Google Drive Folder</div>
                                 </div>
                             </div>
@@ -601,191 +601,168 @@
         // --- ระบบแผนการสอนรายสัปดาห์ (อัปเดตลิงก์สอนรายวัน) ---
         const weeklyPlans = [
             {
-                week: 1, dateRange: "18-22 พ.ค. 69", startDate: new Date("2026-05-18"), endDate: new Date("2026-05-22"),
+                week: 1, dateRange: "26-30 ต.ค. 69", startDate: new Date("2026-10-26"), endDate: new Date("2026-10-30"),
                 days: [
-                    { day: "วันจันทร์", topics: ["พยางค์ และคำ (หน่วยที่ 1)"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
-                    { day: "วันอังคาร", topics: ["พยางค์ และคำ (ทำแบบฝึกหัด)"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
-                    { day: "วันพุธ", topics: ["การอ่านสะกดคำ (สระเดี่ยว/ประสม)"], teachingUrl: "https://canva.link/biljo0vxm51hxfg" },
-                    { day: "วันพฤหัสบดี", topics: ["การอ่านสะกดคำ (สระเปลี่ยนรูป)"], teachingUrl: "https://canva.link/biljo0vxm51hxfg" },
-                    { day: "วันศุกร์", topics: ["อ่านภาษาพาทีเรื่อง ปฏิบัติการสายลับจิ๋ว"], teachingUrl: "https://canva.link/ay40iz3u8gidm81" }
+                    { day: "วันจันทร์", topics: ["คำที่ประวิสรรชนีย์ / ไม่ประวิสรรชนีย์"], teachingUrl: "https://canva.link/5jf04eh1w3f2g0x" },
+                    { day: "วันอังคาร", topics: ["คำที่ใช้ รร (ร หัน)"], teachingUrl: "https://canva.link/ci1sl8rldyvkdft" },
+                    { day: "วันพุธ", topics: ["บัน และบรร"], teachingUrl: "https://canva.link/zqooo6dzx46if35" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["ภาษาพาที ความฝันเป็นจริงได้"], teachingUrl: "https://canva.link/ilar0wdvwvlqgq5" }
                 ]
             },
             {
-                week: 2, dateRange: "25-29 พ.ค. 69", startDate: new Date("2026-05-25"), endDate: new Date("2026-05-29"),
+                week: 2, dateRange: "2-6 พ.ย. 69", startDate: new Date("2026-11-02"), endDate: new Date("2026-11-06"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การอ่านเป็นคำ"], teachingUrl: "https://canva.link/jval2b9k73phovt" },
-                    { day: "วันอังคาร", topics: ["อ่านภาษาพาทีเรื่อง แต่เด็กซื่อไว้"], teachingUrl: "https://canva.link/pcoobhvvuyp432h" },
-                    { day: "วันพุธ", topics: ["สรุปข้อคิด แต่เด็กซื่อไว้"], teachingUrl: "https://canva.link/pcoobhvvuyp432h" },
-                    { day: "วันพฤหัสบดี", topics: ["คัดลายมือ"], teachingUrl: "https://canva.link/2hk3sli3wvibcxj" },
-                    { day: "วันศุกร์", topics: ["ฝึกทักษะและทบทวนคัดลายมือ"], teachingUrl: "https://canva.link/2hk3sli3wvibcxj" }
+                    { day: "วันจันทร์", topics: ["การเลือกอ่านหนังสือ"], teachingUrl: "https://canva.link/ans7yxfn311e3kw" },
+                    { day: "วันอังคาร", topics: ["การอ่านคำโฆษณา"], teachingUrl: "https://canva.link/i7ye17eut8z804r" },
+                    { day: "วันพุธ", topics: ["ภาษาพาที นอกเมืองในกรุง"], teachingUrl: "https://canva.link/yhscx8vujtgelqg" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["วรรณคดีลำนำ กาเหว่าที่กลางกรุง"], teachingUrl: "https://canva.link/32mhwt4j32crfxf" }
                 ]
             },
             {
-                week: 3, dateRange: "2-5 มิ.ย. 69", startDate: new Date("2026-06-02"), endDate: new Date("2026-06-05"),
+                week: 3, dateRange: "9-13 พ.ย. 69", startDate: new Date("2026-11-09"), endDate: new Date("2026-11-13"),
                 days: [
-                    { day: "วันอังคาร", topics: ["ชิ้นงาน หน่วย 1 เขียนสะกดคำ"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
-                    { day: "วันพุธ", topics: ["ทดสอบท้ายหน่วย 1"], teachingUrl: "https://canva.link/kz2xur6k2vn91dt" },
-                    { day: "วันพฤหัสบดี", topics: ["อ่านวรรณคดีลำนำ: แม่ไก่อยู่ในตะกร้า"], teachingUrl: "https://canva.link/nzecu0tr0fz72x9" },
-                    { day: "วันศุกร์", topics: ["สรุปความรู้ แม่ไก่อยู่ในตะกร้า"], teachingUrl: "https://canva.link/nzecu0tr0fz72x9" }
+                    { day: "วันจันทร์", topics: ["ชิ้นงานที่ 6 คำที่ประ /ไม่ประวิสรรชนีย์"], teachingUrl: "https://canva.link/5jf04eh1w3f2g0x" },
+                    { day: "วันอังคาร", topics: ["สอบท้ายหน่วย ที่ 6"], teachingUrl: "https://canva.link/5jf04eh1w3f2g0x" },
+                    { day: "วันพุธ", topics: ["คำคล้องจองเพื่อนพ้อง", "คำคล้องจอง"], teachingUrl: "https://canva.link/n1oqyweu7o60722" },
+                    { day: "วันพฤหัสบดี", topics: ["คำขวัญ"], teachingUrl: "https://canva.link/maf2uqcz6tjfsqq" },
+                    { day: "วันศุกร์", topics: ["ภาษาพาที ภูมิใจภาษาไทยของเรา"], teachingUrl: "https://canva.link/91hcqp2sn81j2tv" }
                 ]
             },
             {
-                week: 4, dateRange: "8-12 มิ.ย. 69", startDate: new Date("2026-06-08"), endDate: new Date("2026-06-12"),
+                week: 4, dateRange: "16-20 พ.ย. 69", startDate: new Date("2026-11-16"), endDate: new Date("2026-11-20"),
                 days: [
-                    { day: "วันจันทร์", topics: ["มาตรา ก กา รู้ว่าไม่มีตัวสะกด"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
-                    { day: "วันอังคาร", topics: ["มาตราตัวสะกดแม่ กง กม"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" },
-                    { day: "วันพุธ", topics: ["มาตราตัวสะกดแม่ เกย เกอว"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" },
-                    { day: "วันพฤหัสบดี", topics: ["การปฏิบัติตนในการอ่าน"], teachingUrl: "https://canva.link/x9k03mmsjtjxks0" },
-                    { day: "วันศุกร์", topics: ["ทบทวนมาตราตัวสะกด"], teachingUrl: "https://canva.link/aa1xgexa2hxkzc3" }
+                    { day: "วันจันทร์", topics: ["คำพ้องรูป"], teachingUrl: "https://canva.link/g9n2fhpr2emcmax" },
+                    { day: "วันอังคาร", topics: ["คำพ้องเสียง"], teachingUrl: "https://canva.link/dvbuwwjdy91gyn8" },
+                    { day: "วันพุธ", topics: ["ภาษาพาที ประชาธิปไตย ใบเล็ก"], teachingUrl: "https://canva.link/3f4evhk3gcmpw1q" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["ชิ้นงานที่ 7 คำพ้อง"], teachingUrl: "https://canva.link/g9n2fhpr2emcmax" }
                 ]
             },
             {
-                week: 5, dateRange: "15-19 มิ.ย. 69", startDate: new Date("2026-06-15"), endDate: new Date("2026-06-19"),
+                week: 5, dateRange: "23-27 พ.ย. 69", startDate: new Date("2026-11-23"), endDate: new Date("2026-11-27"),
                 days: [
-                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: ทำดีอย่าหวั่นไหว"], teachingUrl: "https://canva.link/msu9dycivya1qpo" },
-                    { day: "วันอังคาร", topics: ["การหาข้อคิดจากการอ่าน"], teachingUrl: "https://canva.link/xtae9j2j2jfepk4" },
-                    { day: "วันพุธ", topics: ["การเขียนบรรยาย (วันสุนทรภู่)"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
-                    { day: "วันพฤหัสบดี", topics: ["กิจกรรมวันสุนทรภู่"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
-                    { day: "วันศุกร์", topics: ["ทบทวนและตรวจชิ้นงาน"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" }
+                    { day: "วันจันทร์", topics: ["สอบท้ายหน่วย ที่ 7"], teachingUrl: "https://canva.link/g9n2fhpr2emcmax" },
+                    { day: "วันอังคาร", topics: ["คำที่มี ฤ ฤา"], teachingUrl: "https://canva.link/22hippgwr9luafx" },
+                    { day: "วันพุธ", topics: ["อักษรการันต์"], teachingUrl: "https://canva.link/2bu02e5nua8gj0j" },
+                    { day: "วันพฤหัสบดี", topics: ["ภาษาพาที คิดไป รู้ไป"], teachingUrl: "https://canva.link/wlkfekzcafdo0cj" },
+                    { day: "วันศุกร์", topics: ["วรรณคดีลำนำ กระต่ายไม่ตื่นตูม"], teachingUrl: "https://canva.link/6vkhr7fn6q23k9b" }
                 ]
             },
             {
-                week: 6, dateRange: "22-26 มิ.ย. 69", startDate: new Date("2026-06-22"), endDate: new Date("2026-06-26"),
+                week: 6, dateRange: "30 พ.ย.-4 ธ.ค. 69", startDate: new Date("2026-11-30"), endDate: new Date("2026-12-04"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การตั้งคำถามจากการอ่าน"], teachingUrl: "https://canva.link/jqwfjvpg6yfxwei" },
-                    { day: "วันอังคาร", topics: ["การตอบคำถามจากการอ่าน"], teachingUrl: "https://canva.link/jqwfjvpg6yfxwei" },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 2 (มาตรา ก กา / ตรงมาตรา)"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
-                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 2"], teachingUrl: "https://canva.link/fpvsefgfv5hxw42" },
-                    { day: "วันศุกร์", topics: ["อ่านภาษาพาที: ป่านี้มีคุณ"], teachingUrl: "https://canva.link/xizxqv768lrbb74" }
+                    { day: "วันจันทร์", topics: ["การลำดับเหตุการณ์"], teachingUrl: "https://canva.link/tz36ue6c65mhavk" },
+                    { day: "วันอังคาร", topics: ["การคาดคะเนเหตุการณ์"], teachingUrl: "https://canva.link/tz36ue6c65mhavk" },
+                    { day: "วันพุธ", topics: ["การจับใจความสำคัญ"], teachingUrl: "https://canva.link/9ov0q8u1ihk9bdl" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["ภาษาพาที ของดีในตำบล"], teachingUrl: "https://canva.link/1g5fggk1fftbatf" }
                 ]
             },
             {
-                week: 7, dateRange: "29 มิ.ย.-3 ก.ค. 69", startDate: new Date("2026-06-29"), endDate: new Date("2026-07-03"),
+                week: 7, dateRange: "8-11 ธ.ค. 69", startDate: new Date("2026-12-08"), endDate: new Date("2026-12-11"),
                 days: [
-                    { day: "วันจันทร์", topics: ["มาตราตัวสะกด กก กด"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
-                    { day: "วันอังคาร", topics: ["มาตราตัวสะกด กน กบ"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
-                    { day: "วันพุธ", topics: ["อ่านภาษาพาที: อาหารดี ชีวีมีสุข"], teachingUrl: "https://canva.link/ld14zi3vblfptjb" },
-                    { day: "วันพฤหัสบดี", topics: ["สนุกกับการผันอักษร (อักษรกลาง/สูง)"], teachingUrl: "https://canva.link/j4s3ww08bo8umdw" },
-                    { day: "วันศุกร์", topics: ["สนุกกับการผันอักษร (อักษรต่ำ)"], teachingUrl: "https://canva.link/j4s3ww08bo8umdw" }
+                    { day: "อังคาร-พุธ", topics: ["ชิ้นงานที่ 8 คำที่มีการันต์"], teachingUrl: "https://canva.link/2bu02e5nua8gj0j" },
+                    { day: "วันศุกร์", topics: ["สอบท้ายหน่วยที่ 8", "ทบทวนเนื้อหาสอบกลางภาค"], teachingUrl: "https://canva.link/2bu02e5nua8gj0j" }
                 ]
             },
             {
-                week: 8, dateRange: "6-10 ก.ค. 69", startDate: new Date("2026-07-06"), endDate: new Date("2026-07-10"),
+                week: 8, dateRange: "14-18 ธ.ค. 69", startDate: new Date("2026-12-14"), endDate: new Date("2026-12-18"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การพูดสื่อสาร (พูดในโอกาสต่างๆ)"], teachingUrl: "https://canva.link/8oh4abtdh23p11s" },
-                    { day: "วันอังคาร", topics: ["การอ่านในใจเรื่องพระคุณแม่"], teachingUrl: "https://canva.link/l4gwk7kxak3aghi" },
-                    { day: "วันพุธ", topics: ["สรุปข้อคิดและทำแบบฝึกหัด"], teachingUrl: "https://canva.link/l4gwk7kxak3aghi" },
-                    { day: "วันพฤหัสบดี", topics: ["ชิ้นงาน หน่วย 3 (เขียนคำตัวสะกดไม่ตรงมาตรา)"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" },
-                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 3"], teachingUrl: "https://canva.link/ljw9buvfkjl8xya" }
+                    { day: "จันทร์-อังคาร", topics: ["ทบทวนเนื้อหาสอบกลางภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "พุธ-พฤหัสบดี", topics: ["สอบกลางภาค 2/2569 (16-17 ธ.ค. 69)"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "วันศุกร์", topics: ["แจ้งผลและทบทวน"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 9, dateRange: "13-17 ก.ค. 69", startDate: new Date("2026-07-13"), endDate: new Date("2026-07-17"),
+                week: 9, dateRange: "21-25 ธ.ค. 69", startDate: new Date("2026-12-21"), endDate: new Date("2026-12-25"),
                 days: [
-                    { day: "จันทร์-พฤหัส", topics: ["ทบทวนเนื้อหาสอบกลางภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
-                    { day: "ศุกร์ (17 ก.ค.)", topics: ["สอบกลางภาค 1/2569"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
+                    { day: "21 ธ.ค.", topics: ["กีฬาสีมัธยม"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "22 ธ.ค.", topics: ["กีฬาสีประถม"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "23-25 ธ.ค.", topics: ["หยุดเทศกาลปีใหม่"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 10, dateRange: "20-24 ก.ค. 69", startDate: new Date("2026-07-20"), endDate: new Date("2026-07-24"),
+                week: 10, dateRange: "28 ธ.ค.-1 ม.ค. 70", startDate: new Date("2026-12-28"), endDate: new Date("2027-01-01"),
                 days: [
-                    { day: "จันทร์ (20 ก.ค.)", topics: ["สอบกลางภาค 1/2569 (ต่อ)"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
-                    { day: "อังคาร-ศุกร์", topics: ["แจ้งผลสอบ / ทบทวนเพิ่มเติม"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
+                    { day: "ตลอดสัปดาห์", topics: ["หยุดเทศกาลปีใหม่"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 11, dateRange: "27, 31 ก.ค. 69", startDate: new Date("2026-07-27"), endDate: new Date("2026-07-31"),
+                week: 11, dateRange: "4-8 ม.ค. 70", startDate: new Date("2027-01-04"), endDate: new Date("2027-01-08"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ควบกล้ำ พาเพลิน"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
-                    { day: "วันศุกร์", topics: ["อักษรนำ พาสนุก"], teachingUrl: "https://canva.link/c63dr5po0tljqy6" }
+                    { day: "วันจันทร์", topics: ["หน่วยที่ 9 สุขสันต์ภาษาถิ่น"], teachingUrl: "https://canva.link/dwapv4sw7sxmp95" },
+                    { day: "วันอังคาร", topics: ["ภาษาถิ่นน่ารู้"], teachingUrl: "https://canva.link/dwapv4sw7sxmp95" },
+                    { day: "พุธ-ศุกร์", topics: ["ภาษาพาที ธรรมชาติเจ้าเอย"], teachingUrl: "https://canva.link/bdmyn963o1x171m" }
                 ]
             },
             {
-                week: 12, dateRange: "3-7 ส.ค. 69", startDate: new Date("2026-08-03"), endDate: new Date("2026-08-07"),
+                week: 12, dateRange: "11-14 ม.ค. 70", startDate: new Date("2027-01-11"), endDate: new Date("2027-01-14"),
                 days: [
-                    { day: "วันจันทร์", topics: ["อ่านภาษาพาที: พลังงานคือชีวิต"], teachingUrl: "https://canva.link/1tiqyr04fgpecyo" },
-                    { day: "วันอังคาร", topics: ["สรุปใจความสำคัญ พลังงานคือชีวิต"], teachingUrl: "https://canva.link/1tiqyr04fgpecyo" },
-                    { day: "วันพุธ", topics: ["การเขียนเรื่องตามจินตนาการ"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" },
-                    { day: "วันพฤหัสบดี", topics: ["ฝึกเขียนเรื่องตามจินตนาการ"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" },
-                    { day: "วันศุกร์", topics: ["นำเสนอผลงานเขียน"], teachingUrl: "https://canva.link/e9vyqs5io9svzef" }
+                    { day: "จันทร์-อังคาร", topics: ["การฟังและดู"], teachingUrl: "https://canva.link/93eyif8besv57r7" },
+                    { day: "พุธ-พฤหัสบดี", topics: ["แสดงความคิดเห็น การฟังและดู"], teachingUrl: "https://canva.link/6etlf53ba8dwpad" }
                 ]
             },
             {
-                week: 13, dateRange: "10-14 ส.ค. 69", startDate: new Date("2026-08-10"), endDate: new Date("2026-08-14"),
+                week: 13, dateRange: "18-22 ม.ค. 70", startDate: new Date("2027-01-18"), endDate: new Date("2027-01-22"),
                 days: [
-                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: เด็กเอ๋ยเด็กน้อย"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
-                    { day: "วันพุธ", topics: ["วิเคราะห์คุณค่า เด็กเอ๋ยเด็กน้อย"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
-                    { day: "วันพฤหัสบดี", topics: ["บทอาขยาน (เด็กเอ๋ยเด็กน้อย)"], teachingUrl: "https://canva.link/rjgekirs22rxumv" },
-                    { day: "วันศุกร์", topics: ["บทอาขยาน (วิชาหนาเจ้า)"], teachingUrl: "https://canva.link/rjgekirs22rxumv" }
+                    { day: "วันจันทร์", topics: ["ภาษาพาที เล่นคำทาย"], teachingUrl: "https://canva.link/lya3yk4pvylzzri" },
+                    { day: "วันอังคาร", topics: ["ชิ้นงานที่ 9 ภาษาถิ่น"], teachingUrl: "https://canva.link/dwapv4sw7sxmp95" },
+                    { day: "วันพุธ", topics: ["สอบท้ายหน่วยที่ 9"], teachingUrl: "https://canva.link/dwapv4sw7sxmp95" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["วรรณคดี ธนูดอกไม้ กับเจ้าชายน้อย"], teachingUrl: "https://canva.link/nsdpyxynh41v06s" }
                 ]
             },
             {
-                week: 14, dateRange: "17-21 ส.ค. 69", startDate: new Date("2026-08-17"), endDate: new Date("2026-08-21"),
+                week: 14, dateRange: "25-29 ม.ค. 70", startDate: new Date("2027-01-25"), endDate: new Date("2027-01-29"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การเขียนบรรยาย"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
-                    { day: "วันอังคาร", topics: ["ฝึกฝนการเขียนบรรยาย"], teachingUrl: "https://canva.link/1qybv0jxnyz5csa" },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 4 ค้นหาคำควบกล้ำ"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
-                    { day: "วันพฤหัสบดี", topics: ["ทดสอบท้ายหน่วย 4"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" },
-                    { day: "วันศุกร์", topics: ["เฉลยและทบทวนเนื้อหา"], teachingUrl: "https://canva.link/lnhbdbzagqvou3u" }
+                    { day: "วันจันทร์", topics: ["หน่วยที่ 10 การใช้พจนานุกรม"], teachingUrl: "https://canva.link/jnzw6zuu48ry0zc" },
+                    { day: "อังคาร-ศุกร์", topics: ["ฝึกการใช้พจนานุกรม"], teachingUrl: "https://canva.link/jnzw6zuu48ry0zc" }
                 ]
             },
             {
-                week: 15, dateRange: "24-28 ส.ค. 69", startDate: new Date("2026-08-24"), endDate: new Date("2026-08-28"),
+                week: 15, dateRange: "1-5 ก.พ. 70", startDate: new Date("2027-02-01"), endDate: new Date("2027-02-05"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ชนิดของคำจำขึ้นใจ (คำนาม)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
-                    { day: "วันอังคาร", topics: ["ชนิดของคำจำขึ้นใจ (คำสรรพนาม)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
-                    { day: "วันพุธ", topics: ["ชนิดของคำจำขึ้นใจ (คำกริยา)"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
-                    { day: "วันพฤหัสบดี", topics: ["อ่านภาษาพาที: ส่งข่าวเล่าเรื่อง"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
-                    { day: "วันศุกร์", topics: ["สรุปความรู้เรื่องชนิดของคำ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" }
+                    { day: "จันทร์-อังคาร", topics: ["เครื่องหมายวรรคตอน"], teachingUrl: "https://canva.link/rxryyclhz254207" },
+                    { day: "วันพุธ", topics: ["การเขียนบันทึกประจำวัน"], teachingUrl: "https://canva.link/j21l3av707wrmjx" },
+                    { day: "พฤหัสบดี-ศุกร์", topics: ["ภาษาพาที บันทึกความหลัง"], teachingUrl: "https://canva.link/j5h3xzb4d6pcu16" }
                 ]
             },
             {
-                week: 16, dateRange: "31 ส.ค.-4 ก.ย. 69", startDate: new Date("2026-08-31"), endDate: new Date("2026-09-04"),
+                week: 16, dateRange: "8-12 ก.พ. 70", startDate: new Date("2027-02-08"), endDate: new Date("2027-02-12"),
                 days: [
-                    { day: "วันจันทร์", topics: ["การเขียนจดหมายลาครู (ลาป่วย)"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
-                    { day: "วันอังคาร", topics: ["การเขียนจดหมายลาครู (ลากิจ)"], teachingUrl: "https://canva.link/liu0d8um68wk7zj" },
-                    { day: "วันพุธ", topics: ["ประโยคบอกเล่า และ ปฏิเสธ"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" },
-                    { day: "วันพฤหัสบดี", topics: ["ประโยคคำสั่ง และ ขอร้อง"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" },
-                    { day: "วันศุกร์", topics: ["ฝึกแต่งประโยคชนิดต่างๆ"], teachingUrl: "https://canva.link/l3lsthco9igjqlh" }
+                    { day: "จันทร์-อังคาร", topics: ["แผนภาพ"], teachingUrl: "https://canva.link/3fst7i9manlajk8" },
+                    { day: "พุธ-ศุกร์", topics: ["แผนที่"], teachingUrl: "https://canva.link/3fst7i9manlajk8" }
                 ]
             },
             {
-                week: 17, dateRange: "7-11 ก.ย. 69", startDate: new Date("2026-09-07"), endDate: new Date("2026-09-11"),
+                week: 17, dateRange: "15-19 ก.พ. 70", startDate: new Date("2027-02-15"), endDate: new Date("2027-02-19"),
                 days: [
-                    { day: "วันจันทร์", topics: ["ปริศนาคำทาย (ที่มา)"], teachingUrl: "https://canva.link/543eeqklvn7twaj" },
-                    { day: "วันอังคาร", topics: ["กิจกรรมทายปริศนาคำทาย"], teachingUrl: "https://canva.link/543eeqklvn7twaj" },
-                    { day: "วันพุธ", topics: ["เพลงพื้นบ้าน (ความรู้เบื้องต้น)"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" },
-                    { day: "วันพฤหัสบดี", topics: ["ตัวอย่างเพลงพื้นบ้าน"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" },
-                    { day: "วันศุกร์", topics: ["กิจกรรมร้องเพลงพื้นบ้าน"], teachingUrl: "https://canva.link/lmhkg9citl0crgh" }
+                    { day: "จันทร์-อังคาร", topics: ["แผนภูมิ"], teachingUrl: "https://canva.link/3fst7i9manlajk8" },
+                    { day: "วันพุธ", topics: ["วรรณคดี ธนูดอกไม้ กับเจ้าชายน้อย"], teachingUrl: "https://canva.link/nsdpyxynh41v06s" },
+                    { day: "วันพฤหัสบดี", topics: ["ชิ้นงานที่ 10 เครื่องหมายวรรคตอน"], teachingUrl: "https://canva.link/rxryyclhz254207" },
+                    { day: "วันศุกร์", topics: ["สอบท้ายหน่วยที่ 10"], teachingUrl: "https://canva.link/rxryyclhz254207" }
                 ]
             },
             {
-                week: 18, dateRange: "14-18 ก.ย. 69", startDate: new Date("2026-09-14"), endDate: new Date("2026-09-18"),
+                week: 18, dateRange: "23-26 ก.พ. 70", startDate: new Date("2027-02-23"), endDate: new Date("2027-02-26"),
                 days: [
-                    { day: "วันจันทร์", topics: ["วรรณคดีลำนำ: ลูกแกะของซาฟียะห์"], teachingUrl: "https://canva.link/0ije2fabg050vlr" },
-                    { day: "วันอังคาร", topics: ["วิเคราะห์ข้อคิดจากเรื่อง"], teachingUrl: "https://canva.link/0ije2fabg050vlr" },
-                    { day: "วันพุธ", topics: ["ชิ้นงาน หน่วย 5 แยกชนิดของคำ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
-                    { day: "วันพฤหัสบดี", topics: ["ทบทวนความรู้ก่อนสอบ"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" },
-                    { day: "วันศุกร์", topics: ["ทดสอบท้ายหน่วย 5"], teachingUrl: "https://canva.link/n2a0tmslp1nfmwl" }
+                    { day: "ตลอดสัปดาห์", topics: ["ทบทวนเนื้อหาสอบปลายภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 19, dateRange: "21-25 ก.ย. 69", startDate: new Date("2026-09-21"), endDate: new Date("2026-09-25"),
+                week: 19, dateRange: "1-5 มี.ค. 70", startDate: new Date("2027-03-01"), endDate: new Date("2027-03-05"),
                 days: [
-                    { day: "ตลอดสัปดาห์", topics: ["ทบทวนเนื้อหาเตรียมสอบปลายภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
+                    { day: "จันทร์-อังคาร", topics: ["ทบทวนเนื้อหาสอบปลายภาค"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
+                    { day: "พุธ-ศุกร์", topics: ["สอบปลายภาค 2/2569 (3-5 มี.ค. 70)"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 20, dateRange: "28 ก.ย.-2 ต.ค. 69", startDate: new Date("2026-09-28"), endDate: new Date("2026-10-02"),
+                week: 20, dateRange: "8-12 มี.ค. 70", startDate: new Date("2027-03-08"), endDate: new Date("2027-03-12"),
                 days: [
-                    { day: "28-30 ก.ย.", topics: ["สอบปลายภาค 1/2569"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" },
-                    { day: "1-2 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 1"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
+                    { day: "ตลอดสัปดาห์", topics: ["ซ่อมเสริมรอบที่ 1"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             },
             {
-                week: 21, dateRange: "5-9 ต.ค. 69", startDate: new Date("2026-10-05"), endDate: new Date("2026-10-09"),
+                week: 21, dateRange: "15-19 มี.ค. 70", startDate: new Date("2027-03-15"), endDate: new Date("2027-03-19"),
                 days: [
-                    { day: "5-9 ต.ค.", topics: ["ซ่อมเสริมรอบที่ 2 / ปิดภาคเรียน"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
+                    { day: "ตลอดสัปดาห์", topics: ["ซ่อมเสริมรอบที่ 2 / ปิดภาคเรียน"], teachingUrl: "https://drive.google.com/drive/folders/1k2PJvnBTOBUdzhPvsENtRi4VRSpCXHSe?usp=sharing" }
                 ]
             }
         ];
